@@ -383,4 +383,175 @@ export const projects: Project[] = [
       "Learning Analytics",
     ],
   },
+  {
+    slug: "smart-energy",
+    title: "Smart Energy Intelligence",
+    category: "Energy Management",
+    filters: ["Business Systems", "SaaS", "Full Stack"],
+    stack: [
+      "Laravel 11",
+      "React 19",
+      "TypeScript",
+      "MySQL 8",
+      "Sanctum",
+      "TanStack Query",
+      "Zustand",
+      "Recharts",
+      "Tailwind CSS",
+      "Pest",
+    ],
+    description:
+      "Production-ready energy monitoring platform that helps households, hostels and offices track electricity consumption, estimate bills and receive personalized energy-saving recommendations.",
+    problem:
+      "Households and small offices had no structured way to monitor electricity usage, predict monthly bills or identify high-consumption patterns, leading to wasted energy and unexpected costs.",
+    solution:
+      "A full-stack platform with appliance-level kWh tracking, versioned tariff resolution, daily and monthly consumption dashboards, projected bill estimation, meter reading overrides, alert rules for high usage and a rule-based recommendation engine for energy savings.",
+    architecture:
+      "Laravel 11 API backend with domain-driven services (Billing, Consumption, Alerts, Recommendations), Sanctum token auth and MySQL 8. React 19 + TypeScript SPA with Zustand auth store, TanStack Query data layer and Recharts visualizations. Deployed with Docker Compose.",
+    role:
+      "Designed the domain-driven backend architecture, built consumption calculation services, alert and recommendation engines, and the React dashboard with typed API integration.",
+    challenges:
+      "Building a hybrid consumption tracking system that blends appliance-level estimates with real meter readings, and designing a pluggable recommendation engine that stays extensible for future ML prediction integration.",
+    features: [
+      "Appliance Management",
+      "Consumption Tracking",
+      "Bill Projection",
+      "Meter Readings",
+      "Tariff Versioning",
+      "Dashboard Analytics",
+      "Alert Engine",
+      "Recommendation Engine",
+      "Admin Panel",
+      "Docker Deployment",
+    ],
+    stats: [
+      { label: "Automated tests passing", value: "43" },
+      { label: "API endpoints", value: "38+" },
+    ],
+    highlight: [
+      "Domain-Driven Design",
+      "Hybrid Consumption Tracking",
+      "Pluggable Alert Rules",
+      "Docker Deployment",
+    ],
+  },
+  {
+    slug: "restaurent",
+    title: "Royal Restaurant & Cafe",
+    category: "Food & Hospitality",
+    filters: ["eCommerce", "Business Systems", "Full Stack"],
+    stack: ["Laravel 10", "PHP", "MySQL", "Bootstrap 5", "Blade"],
+    description:
+      "Full-featured restaurant website with online menu management, order system and admin panel for a dark-themed music cafe and restaurant.",
+    problem:
+      "The restaurant needed an online presence with a functional menu, ordering capability and content management, but off-the-shelf solutions lacked the custom branding and control required.",
+    solution:
+      "A custom-built restaurant platform with a themed frontend showcasing the menu, categories and gallery, an ordering system with status tracking, and a full admin panel for menu, orders, banners and site settings.",
+    architecture:
+      "Laravel 10 monolith with Blade templating, MySQL for menu and order data, Bootstrap 5 for responsive design and an admin dashboard with role-based access.",
+    role:
+      "Built the menu management system, order processing flow and admin panel with site settings and banner management.",
+    challenges:
+      "Designing a visually distinctive dark royal theme while maintaining usability and building an order lifecycle that handles status transitions cleanly.",
+    features: [
+      "Menu Management",
+      "Category System",
+      "Online Ordering",
+      "Order Tracking",
+      "Gallery",
+      "Banner Management",
+      "Admin Dashboard",
+      "Site Settings",
+      "Responsive Design",
+    ],
+  },
+  {
+    slug: "ai-desktop-assistant",
+    title: "AI Desktop Assistant",
+    category: "AI Automation",
+    filters: ["AI", "Full Stack"],
+    stack: ["Laravel", "PHP", "AI Integration", "Voice Processing"],
+    description:
+      "Desktop-based AI assistant with voice interaction, natural language processing and automated task execution for productivity and workflow management.",
+    problem:
+      "Repetitive desktop tasks and information lookup required manual effort, context switching between applications and lacked a unified interface for voice-driven interaction.",
+    solution:
+      "An AI-powered desktop assistant that processes voice commands, understands natural language intent, executes tasks like web searches, file operations and reminders, and provides conversational responses.",
+    architecture:
+      "Laravel backend orchestrating AI and voice processing services, with a desktop interface for real-time interaction and task management.",
+    role:
+      "Built the AI intent processing pipeline, voice command handling and task execution engine.",
+    challenges:
+      "Achieving reliable voice recognition accuracy and mapping natural language intent to concrete system actions while maintaining responsive real-time interaction.",
+    features: [
+      "Voice Commands",
+      "Natural Language Processing",
+      "Task Automation",
+      "Web Search",
+      "File Operations",
+      "Reminders",
+      "Conversational AI",
+      "Intent Recognition",
+    ],
+  },
+  {
+    slug: "multi-vendor-ecommerce",
+    title: "Multi-Vendor Ecommerce System",
+    category: "Multi-Vendor eCommerce",
+    filters: ["eCommerce", "Business Systems", "Full Stack"],
+    stack: ["Laravel", "PHP", "MySQL", "Blade", "Bootstrap"],
+    description:
+      "Full-featured multi-vendor ecommerce system with admin and vendor panels, role-based dashboards and complete product and order management.",
+    problem:
+      "Marketplace operators needed a scalable platform where multiple vendors could independently manage products and orders, while admins maintain oversight — all without expensive third-party solutions.",
+    solution:
+      "A multi-vendor ecommerce platform with separate admin and vendor dashboards, role-based authentication, product and category management, order processing, vendor approval workflows and a clean MVC architecture.",
+    architecture:
+      "Laravel MVC architecture with MySQL, role-based auth for admin, vendor and customer roles, Blade + Bootstrap interfaces and structured database design for scalability.",
+    role:
+      "Designed the multi-role authentication system, vendor management module and order processing pipeline.",
+    challenges:
+      "Ensuring data isolation between vendors so products and orders stay siloed per vendor while maintaining a unified admin view across the entire marketplace.",
+    features: [
+      "Admin Dashboard",
+      "Vendor Dashboard",
+      "Vendor Management",
+      "Product Management",
+      "Category Management",
+      "Order Processing",
+      "Role-Based Authentication",
+      "Product Listing",
+      "Shopping Cart",
+      "Checkout System",
+    ],
+  },
+  {
+    slug: "java-chat",
+    title: "Java Client-Server Chat",
+    category: "Real-Time Communication",
+    filters: ["Full Stack"],
+    stack: ["Java", "Socket Programming", "Multithreading"],
+    description:
+      "Console-based real-time chat application using Java socket programming with multi-client support, message broadcasting and server-managed user sessions.",
+    problem:
+      "Real-time text communication between multiple users requires handling concurrent connections, message routing and session management without a centralized chat service.",
+    solution:
+      "A client-server chat system where the server manages user connections, broadcasts messages to all connected clients and handles new user registration, with console-based input/output for both client and server interfaces.",
+    architecture:
+      "Java socket-based client-server architecture with multithreaded server handling concurrent client connections, message broadcasting and user session management.",
+    role:
+      "Built the server-side connection handling, message broadcasting logic and client communication protocol.",
+    challenges:
+      "Managing concurrent socket connections safely with multithreading and ensuring message delivery consistency across all connected clients.",
+    features: [
+      "Multi-Client Support",
+      "Real-Time Messaging",
+      "Message Broadcasting",
+      "User Session Management",
+      "Server Console",
+      "Client Console",
+      "Connection Handling",
+      "Concurrent Processing",
+    ],
+  },
 ];

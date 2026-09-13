@@ -1,10 +1,15 @@
 import {
   BedDouble,
+  Bolt,
   Boxes,
+  Bot,
   CalendarCheck,
   GraduationCap,
+  MessageSquare,
   ShoppingBag,
   Sparkles,
+  Store,
+  UtensilsCrossed,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -19,6 +24,11 @@ const CATEGORY_STYLE: Record<string, { icon: LucideIcon; tint: string; bar: stri
   "learn-with-ai": { icon: Sparkles, tint: "text-fuchsia-300", bar: "bg-fuchsia-400/70" },
   "crm-platform": { icon: Users, tint: "text-sky-300", bar: "bg-sky-400/70" },
   "property-booking": { icon: CalendarCheck, tint: "text-teal-300", bar: "bg-teal-400/70" },
+  "smart-energy": { icon: Bolt, tint: "text-yellow-300", bar: "bg-yellow-400/70" },
+  restaurent: { icon: UtensilsCrossed, tint: "text-orange-300", bar: "bg-orange-400/70" },
+  "ai-desktop-assistant": { icon: Bot, tint: "text-purple-300", bar: "bg-purple-400/70" },
+  "multi-vendor-ecommerce": { icon: Store, tint: "text-lime-300", bar: "bg-lime-400/70" },
+  "java-chat": { icon: MessageSquare, tint: "text-blue-300", bar: "bg-blue-400/70" },
 };
 
 const BARS = [86, 64, 78, 52, 92, 70, 58];
