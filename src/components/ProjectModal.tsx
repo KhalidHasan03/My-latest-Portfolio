@@ -1,0 +1,141 @@
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { X } from "lucide-react";
+import { useEffect } from "react";
+import type { Project } from "../data/projects";
+
+function Block({ title, text }: { title: string; text: string }) {
+  return (
+    <div>
+      <h4 className="font-mono text-[11px] tracking-[0.22em] text-accent uppercase">
+        {title}
+      </h4>
+      <p className="mt-2 leading-relaxed text-muted">{text}</p>
+    </div>
+  );
+}
+
+export default function ProjectModal({
+  project,
+  onClose,
+}: {
+  project: Project | null;
+  onClose: () => void;
+}) {
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    if (!project) return;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [project, onClose]);
+
+  return (
+    <AnimatePresence>
+      {project ? (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.22 }}
+          className="fixed inset-0 z-[80] flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-6"
+          onClick={onClose}
+          role="presentation"
+        >
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${project.title} case study`}
+            initial={reduce ? false : { opacity: 0, y: 40, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={reduce ? undefined : { opacity: 0, y: 24, scale: 0.98 }}
+            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            onClick={(e) => e.stopPropagation()}
+            className="card-line max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-2xl bg-abyss sm:rounded-2xl"
+          >
+            <div className="sticky top-0 flex items-start justify-between gap-4 border-b border-line bg-abyss/95 p-6 backdrop-blur sm:p-8">
+              <div>
+                <p className="font-mono text-[11px] tracking-[0.22em] text-accent uppercase">
+                  {project.category}
+                </p>
+                <h3 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+                  {project.title}
+                </h3>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {project.stack.map((t) => (
+                    <span
+                      key={t}
+                      className="rounded border border-line/70 bg-void/60 px-2 py-0.5 font-mono text-[10px] text-muted"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                autoFocus
+                aria-label="Close case study"
+                className="card-line flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-panel/60 text-muted transition-colors hover:border-cyan-400/40 hover:text-ink"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="space-y-7 p-6 sm:p-8">
+              <Block title="Overview" text={project.description} />
+              {project.problem ? <Block title="Problem" text={project.problem} /> : null}
+              {project.solution ? (
+                <Block title="Solution" text={project.solution} />
+              ) : null}
+              {project.architecture ? (
+                <Block title="Architecture" text={project.architecture} />
+              ) : null}
+              <div>
+                <h4 className="font-mono text-[11px] tracking-[0.22em] text-accent uppercase">
+                  Features
+                </h4>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {project.features.map((f) => (
+                    <li
+                      key={f}
+                      className="card-line rounded-full bg-panel/60 px-3.5 py-1.5 text-[13px] text-muted"
+                    >
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              {project.role ? <Block title="My Role" text={project.role} /> : null}
+              {project.challenges ? (
+                <Block title="Challenges" text={project.challenges} />
+              ) : null}
+              {project.stats ? (
+                <div className="flex flex-wrap gap-3">
+                  {project.stats.map((s) => (
+                    <div
+                      key={s.label}
+                      className="card-line rounded-xl bg-panel/60 px-5 py-4"
+                    >
+                      <p className="text-2xl font-extrabold text-ink">{s.value}</p>
+                      <p className="mt-1 font-mono text-[10px] tracking-[0.16em] text-faint uppercase">
+                        {s.label}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          </motion.div>
+        </motion.div>
+      ) : null}
+    </AnimatePresence>
+  );
+}
