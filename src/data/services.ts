@@ -1,6 +1,7 @@
 export interface Service {
   title: string;
   description: string;
+  bestFor: string;
   deliverables: string[];
 }
 
@@ -8,86 +9,92 @@ export const servicesIntro = {
   eyebrow: "Services",
   title: "What I Build",
   description:
-    "Professional development services to help you build and maintain exceptional web applications.",
+    "Laravel and React full-stack development for business applications, SaaS platforms, REST APIs and dashboards — built with backend engineering discipline.",
 } as const;
 
 export const services: Service[] = [
   {
     title: "Laravel Development",
     description:
-      "Build robust, scalable web applications using Laravel. From custom packages to full-featured platforms, I deliver clean, maintainable, and well-tested code.",
+      "Build robust, scalable Laravel applications from custom modules to full-featured platforms, with clean architecture and automated tests.",
+    bestFor: "Business systems, SaaS products & admin panels",
     deliverables: [
       "Custom Laravel application development",
-      "Package and module development",
-      "API development with Laravel Sanctum",
+      "Filament & Livewire admin interfaces",
+      "Sanctum authentication & RBAC",
       "Database schema design and optimization",
-      "Queue and job management",
+      "Queues, scheduled jobs & notifications",
       "Testing with PHPUnit and Pest",
     ],
   },
   {
     title: "REST API Development",
     description:
-      "Design and build RESTful APIs that are fast, secure, and well-documented. Focused on clean architecture and optimal performance.",
+      "Design and build versioned REST APIs with strong validation, authentication and typed contracts for React and mobile clients.",
+    bestFor: "Typed frontends & third-party integrations",
     deliverables: [
-      "RESTful API design and development",
-      "API authentication and authorization",
-      "API documentation with OpenAPI/Swagger",
+      "Versioned RESTful API design and development",
+      "Sanctum authentication and authorization",
+      "Request validation & typed API contracts",
       "Rate limiting and throttling",
-      "API versioning strategies",
-      "Performance optimization",
+      "Role-based access control",
+      "Query and response performance optimization",
     ],
   },
   {
     title: "Dashboard Development",
     description:
-      "Create data-rich admin dashboards and analytics interfaces that turn complex data into actionable insights.",
+      "Create data-rich React and Laravel dashboards that turn operational data into clear metrics, reports and role-based views.",
+    bestFor: "Operations, billing & analytics interfaces",
     deliverables: [
-      "Admin panel development",
-      "Real-time data visualization",
-      "Interactive charts and graphs",
-      "Custom reporting systems",
-      "User management interfaces",
+      "React 19 + TypeScript admin dashboards",
+      "Interactive charts with Recharts & Chart.js",
+      "Custom reporting and export views",
       "Role-based dashboard views",
+      "Filament admin panels",
+      "Data visualization and KPI design",
     ],
   },
   {
     title: "Business Applications",
     description:
-      "Develop custom business applications that streamline operations, from inventory management to CRM systems.",
+      "Develop custom management systems that streamline real operations — inventory, POS, CRM, LMS, healthcare and booking workflows.",
+    bestFor: "Teams replacing spreadsheets & manual processes",
     deliverables: [
-      "Inventory management systems",
+      "Inventory and point-of-sale systems",
       "Customer relationship management",
-      "Order and invoice management",
-      "HR and payroll systems",
-      "Project management tools",
-      "Document management systems",
+      "LMS, training and institute management",
+      "Order, invoice and billing management",
+      "Payroll, expense and reporting modules",
+      "Multi-role portals and workflow automation",
+    ],
+  },
+  {
+    title: "AI-Powered Features",
+    description:
+      "Integrate LLM-assisted workflows with structured outputs, approval gates, redaction and audit trails — keeping engineering decisions in control.",
+    bestFor: "AI tutors, agent workflows & intelligent tooling",
+    deliverables: [
+      "AI tutor & content-generation flows",
+      "Tool orchestration with approval gating",
+      "Streaming responses (SSE)",
+      "Structured notes, quizzes & study plans",
+      "Mock-mode fallbacks without API keys",
+      "Redaction and audit logging",
     ],
   },
   {
     title: "Bug Fixing & Support",
     description:
-      "Debug and fix issues in existing Laravel applications. Performance profiling, security audits, and code refactoring.",
+      "Debug and improve existing Laravel applications with performance profiling, security hardening and careful refactoring.",
+    bestFor: "Existing codebases & production maintenance",
     deliverables: [
       "Legacy code debugging",
-      "Performance optimization",
+      "Performance and query optimization",
       "Security vulnerability fixes",
-      "Code refactoring",
-      "Database query optimization",
+      "Code refactoring & test coverage",
+      "Dependency updates and patches",
       "Technical debt reduction",
-    ],
-  },
-  {
-    title: "Website Maintenance",
-    description:
-      "Ongoing maintenance and support for Laravel applications to ensure they remain secure, up-to-date, and performant.",
-    deliverables: [
-      "Regular updates and patches",
-      "Security monitoring",
-      "Backup management",
-      "Performance monitoring",
-      "Server maintenance",
-      "Emergency support",
     ],
   },
 ];

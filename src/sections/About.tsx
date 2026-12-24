@@ -60,7 +60,7 @@ export default function About() {
         <Reveal>
           <SectionHeader
             eyebrow="About"
-            title="Backend expertise focused on business impact and full-stack delivery"
+            title="Full-stack engineering focused on business impact and reliable backends"
             description="I build reliable APIs, structured databases, and practical systems that support real operations and scale with business growth."
           />
         </Reveal>
@@ -69,7 +69,7 @@ export default function About() {
           <Reveal delay={0.08}>
             <div className="space-y-5 leading-relaxed text-muted">
               <p>
-                I&apos;m a Laravel Backend Developer focused on building
+                I&apos;m a Laravel Full-Stack Developer focused on building
                 reliable web applications, REST APIs and business management
                 systems.
               </p>

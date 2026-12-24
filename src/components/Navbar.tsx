@@ -71,7 +71,7 @@ export default function Navbar() {
                   Khalid Hasan Shafi
                 </span>
                 <span className="block font-mono text-[10px] tracking-[0.22em] text-faint uppercase">
-                  Laravel Backend Dev
+                  Laravel Full-Stack Dev
                 </span>
               </span>
             </Link>

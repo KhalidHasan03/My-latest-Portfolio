@@ -1,10 +1,33 @@
 export interface Experience {
   role: string;
   company: string;
+  period?: string;
+  companyUrl?: string;
+  summary?: string;
   focus: string[];
 }
 
 export const experiences: Experience[] = [
+  {
+    role: "Software Development & Product Engineering",
+    company: "Vendocker",
+    period: "September 2026 – Present",
+    companyUrl: "https://www.vendocker.com/bd",
+    summary:
+      "Coordinate software development and product engineering across the team — from planning and delegation to architecture, code review and full-stack delivery.",
+    focus: [
+      "Team Coordination",
+      "Task Planning & Delegation",
+      "Project Planning & Execution",
+      "Software Architecture & Technical Decisions",
+      "Code Review & Quality Assurance",
+      "Full-Stack & Backend Development",
+      "REST API Development",
+      "Feature Planning & Implementation",
+      "Cross-functional Team Collaboration",
+      "Development Workflow Management",
+    ],
+  },
   {
     role: "Laravel Developer Intern",
     company: "Creative Software Bangladesh",

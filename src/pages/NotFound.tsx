@@ -1,8 +1,14 @@
 import { Link } from "react-router-dom";
 import Container from "../components/Container";
 import PageShell from "../components/PageShell";
+import { usePageMeta } from "../hooks/usePageMeta";
 
 export default function NotFound() {
+  usePageMeta({
+    title: "Page Not Found | Khalid Hasan Shafi",
+    description: "The requested page could not be found.",
+    path: "/",
+  });
   return (
     <PageShell>
       <Container className="py-24 text-center sm:py-32">

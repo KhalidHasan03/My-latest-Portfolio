@@ -1,34 +1,40 @@
 import {
   BedDouble,
   Bolt,
-  Boxes,
+  BookOpen,
   Bot,
+  Boxes,
   CalendarCheck,
   GraduationCap,
-  MessageSquare,
+  HeartPulse,
+  ShieldAlert,
   ShoppingBag,
   Sparkles,
   Store,
   UtensilsCrossed,
   Users,
+  Wallet,
   type LucideIcon,
 } from "lucide-react";
 import type { Project } from "../data/projects";
 import { cn } from "../lib/utils";
 
 const CATEGORY_STYLE: Record<string, { icon: LucideIcon; tint: string; bar: string }> = {
+  qalbiquran: { icon: BookOpen, tint: "text-emerald-300", bar: "bg-emerald-400/70" },
+  "fraud-shield-bd": { icon: ShieldAlert, tint: "text-rose-300", bar: "bg-rose-400/70" },
   "diu-hall-2": { icon: BedDouble, tint: "text-cyan-300", bar: "bg-cyan-400/70" },
-  greenora: { icon: ShoppingBag, tint: "text-emerald-300", bar: "bg-emerald-400/70" },
-  "inventory-pro": { icon: Boxes, tint: "text-amber-300", bar: "bg-amber-400/70" },
-  tims: { icon: GraduationCap, tint: "text-violet-300", bar: "bg-violet-400/70" },
+  "smart-energy-intelligence": { icon: Bolt, tint: "text-yellow-300", bar: "bg-yellow-400/70" },
+  "agent-millow": { icon: Bot, tint: "text-purple-300", bar: "bg-purple-400/70" },
+  "training-institute-erp-lms": { icon: GraduationCap, tint: "text-violet-300", bar: "bg-violet-400/70" },
+  "queuecare-smart-queue": { icon: CalendarCheck, tint: "text-teal-300", bar: "bg-teal-400/70" },
+  "inventory-pro-pos": { icon: Boxes, tint: "text-amber-300", bar: "bg-amber-400/70" },
   "learn-with-ai": { icon: Sparkles, tint: "text-fuchsia-300", bar: "bg-fuchsia-400/70" },
   "crm-platform": { icon: Users, tint: "text-sky-300", bar: "bg-sky-400/70" },
-  "property-booking": { icon: CalendarCheck, tint: "text-teal-300", bar: "bg-teal-400/70" },
-  "smart-energy": { icon: Bolt, tint: "text-yellow-300", bar: "bg-yellow-400/70" },
+  "cpt-oms": { icon: HeartPulse, tint: "text-red-300", bar: "bg-red-400/70" },
+  greenora: { icon: ShoppingBag, tint: "text-emerald-300", bar: "bg-emerald-400/70" },
+  "income-expense-tracker": { icon: Wallet, tint: "text-lime-300", bar: "bg-lime-400/70" },
   restaurent: { icon: UtensilsCrossed, tint: "text-orange-300", bar: "bg-orange-400/70" },
-  "ai-desktop-assistant": { icon: Bot, tint: "text-purple-300", bar: "bg-purple-400/70" },
   "multi-vendor-ecommerce": { icon: Store, tint: "text-lime-300", bar: "bg-lime-400/70" },
-  "java-chat": { icon: MessageSquare, tint: "text-blue-300", bar: "bg-blue-400/70" },
 };
 
 const BARS = [86, 64, 78, 52, 92, 70, 58];
@@ -48,6 +54,19 @@ export default function ProjectPreview({
     bar: "bg-cyan-400/70",
   };
   const Icon = style.icon;
+  const repoPath = project.githubUrl
+    ? new URL(project.githubUrl).pathname.slice(1)
+    : project.slug;
+
+  const statusLabel = project.liveUrl
+    ? { text: "● live", tone: "text-teal-300/80" }
+    : project.status === "Featured"
+      ? { text: "featured", tone: "text-cyan-300/80" }
+      : project.status === "In development"
+        ? { text: "in dev", tone: "text-amber-300/80" }
+        : project.status === "Prototype"
+          ? { text: "prototype", tone: "text-purple-300/80" }
+          : { text: "github", tone: "text-cyan-300/70" };
 
   return (
     <div
@@ -62,7 +81,7 @@ export default function ProjectPreview({
         <span className="h-2 w-2 rounded-full bg-amber-400/50" />
         <span className="h-2 w-2 rounded-full bg-emerald-400/50" />
         <span className="ml-2 truncate font-mono text-[10px] text-faint">
-          {project.slug}.app/dashboard
+          github.com/{repoPath}
         </span>
       </div>
       <div className={cn("grid gap-3 p-4 sm:p-5", large ? "sm:grid-cols-[1fr_1.2fr]" : "")}>
@@ -87,7 +106,9 @@ export default function ProjectPreview({
       </div>
       <div className="flex items-center justify-between border-t border-line/70 px-4 py-2.5 font-mono text-[10px] text-faint">
         <span className="truncate">{project.stack.slice(0, 3).join(" · ")}</span>
-        <span className="ml-2 shrink-0 text-teal-300/80">● live</span>
+        <span className={cn("ml-2 shrink-0", statusLabel.tone)}>
+          {statusLabel.text}
+        </span>
       </div>
     </div>
   );

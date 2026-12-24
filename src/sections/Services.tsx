@@ -7,7 +7,7 @@ import {
   Minus,
   Network,
   Plus,
-  ShieldCheck,
+  Sparkles,
   Wrench,
   Flame,
   type LucideIcon,
@@ -31,8 +31,8 @@ const SERVICE_ICONS: Record<string, LucideIcon> = {
   "REST API Development": Network,
   "Dashboard Development": LayoutDashboard,
   "Business Applications": Building2,
+  "AI-Powered Features": Sparkles,
   "Bug Fixing & Support": Wrench,
-  "Website Maintenance": ShieldCheck,
 };
 
 function ServiceGrid({ limit }: { limit?: number }) {
@@ -54,6 +54,9 @@ function ServiceGrid({ limit }: { limit?: number }) {
               </div>
               <h3 className="mt-4 font-bold tracking-tight text-ink">{s.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{s.description}</p>
+              <p className="mt-3 font-mono text-[11px] text-accent2">
+                Best for: {s.bestFor}
+              </p>
               <ul className="mt-4 space-y-1.5 border-t border-line/60 pt-4">
                 {s.deliverables.map((d) => (
                   <li
@@ -68,6 +71,12 @@ function ServiceGrid({ limit }: { limit?: number }) {
                   </li>
                 ))}
               </ul>
+              <Link
+                to="/contact"
+                className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-muted transition-colors hover:text-accent"
+              >
+                Discuss this service <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           </Reveal>
         );

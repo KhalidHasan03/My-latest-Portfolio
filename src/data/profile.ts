@@ -1,15 +1,15 @@
 export const profile = {
   name: "Khalid Hasan Shafi",
   firstName: "Khalid",
-  primaryTitle: "Laravel Backend Developer",
+  primaryTitle: "Laravel Full-Stack Developer",
   secondaryTitle: "Backend-focused Full-Stack Developer",
   tertiaryTitle: "Laravel & React Developer",
   location: "Bangladesh",
-  role: "Laravel Developer Intern at Creative Software Bangladesh",
+  role: "Laravel Full-Stack Developer · Vendocker",
   statement:
     "I build scalable web applications, REST APIs and business management systems with Laravel, PHP, MySQL and React.",
   positioning:
-    "Laravel backend specialist who builds real business systems and can handle the full stack when needed.",
+    "Laravel-focused full-stack developer with a backend engineering mindset, building business applications and SaaS platforms.",
   email: "khalidhasanshafi@gmail.com",
   phone: "+880 1774915189",
   phoneHref: "tel:+8801774915189",

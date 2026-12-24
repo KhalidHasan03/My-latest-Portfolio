@@ -44,7 +44,7 @@ export default function ArchitectureDiagram() {
             <span className="absolute h-full w-full animate-ping rounded-full bg-teal-400/60" />
             <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
           </span>
-          live
+          reference
         </p>
       </div>
 
@@ -105,8 +105,8 @@ export default function ArchitectureDiagram() {
       <div className="mt-5 flex items-center gap-2 rounded-lg border border-teal-400/20 bg-teal-400/[0.05] px-3.5 py-2.5 font-mono text-[11px] text-muted">
         <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-accent2" />
         <span className="truncate">
-          <span className="text-accent2">GET /api/v1</span> · 200 OK · 48 tests
-          passing
+          <span className="text-accent2">GET /api/v1</span> · 200 OK · Sanctum
+          auth · MySQL
         </span>
       </div>
     </div>

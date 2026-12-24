@@ -47,6 +47,13 @@ export default function Contact() {
                 Have a product to build, workflow to automate, or system to
                 improve? Let&apos;s talk.
               </p>
+              <p className="mt-4 inline-flex items-center gap-2 font-mono text-[11px] tracking-wide text-accent2">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute h-full w-full animate-ping rounded-full bg-teal-400/60" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
+                </span>
+                Open to remote full-time &amp; freelance collaborations
+              </p>
 
               <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
                 <ButtonLink href={`mailto:${profile.email}`} size="lg" className="btn-shine">
@@ -107,6 +114,9 @@ export default function Contact() {
                     <Copy className="h-4 w-4" />
                   )}
                 </button>
+                <span className="sr-only" aria-live="polite">
+                  {copied ? "Email address copied to clipboard" : ""}
+                </span>
               </div>
             </div>
           </div>

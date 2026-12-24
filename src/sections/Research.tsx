@@ -62,7 +62,7 @@ export default function Research() {
               </span>
               <div>
                 <p className="flex items-center gap-2 text-lg font-bold tracking-tight">
-                  <span className="text-2xl font-extrabold text-accent">23+</span>
+                  <span className="text-2xl font-extrabold text-accent">35</span>
                   repositories on GitHub
                 </p>
                 <p className="mt-0.5 flex items-center gap-1.5 text-sm text-muted">

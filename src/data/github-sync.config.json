@@ -1,0 +1,19 @@
+{
+  "username": "KhalidHasan03",
+  "outputPath": "src/data/github-repos.json",
+  "maxSummaryChars": 220,
+  "maxReadmeFetches": 40,
+  "displayLimit": 12,
+  "denylist": [
+    "cat-food",
+    "My-latest-Portfolio",
+    "Khalid_hasan_Shafi_Portfolio",
+    "portfolio.github.io"
+  ],
+  "statusOverrides": {
+    "agent-millow": "In development",
+    "storycraft-ai": "In development",
+    "night-watch-banking-fraud-detection": "Prototype",
+    "Flame-in-Freefall": "Prototype"
+  }
+}

@@ -16,6 +16,7 @@ export interface Project {
   stack: string[];
   description: string;
   features: string[];
+  status?: "Featured" | "In development" | "Prototype";
   problem?: string;
   solution?: string;
   architecture?: string;
@@ -45,6 +46,7 @@ export const projects: Project[] = [
     title: "QalbiQuran",
     category: "Quran Learning & Habit Tracking",
     filters: ["SaaS", "Full Stack"],
+    status: "Featured",
     stack: [
       "Laravel 12",
       "Filament 4",
@@ -61,7 +63,8 @@ export const projects: Project[] = [
       "Axios",
       "Lucide React",
     ],
-    description: "Multilingual Quran reader + habit-tracking portal with streaks, goals, bookmarks, notes, achievements, leaderboard, friends. Laravel API + Filament admin + React SPA.",
+    description:
+      "Multilingual Quran reader and habit-tracking platform with streaks, reading goals, bookmarks, notes, achievements, leaderboard and friends. Laravel API + Filament 4 admin + React SPA.",
     features: [
       "Multilingual Quran reader (Arabic, English & Bangla translations)",
       "Verse-by-verse audio with multiple reciters",
@@ -74,125 +77,60 @@ export const projects: Project[] = [
       "Filament 4 admin panel with contact inbox & user management",
       "Sanctum SPA cookie authentication",
     ],
+    role: "Built the Laravel API, Filament 4 admin panel and React 19 SPA.",
     githubUrl: "https://github.com/KhalidHasan03/QalbiQuran",
   },
   {
-    slug: "smart-energy-intelligence",
-    title: "Smart Energy Intelligence Platform",
-    category: "Energy Management / SaaS",
-    filters: ["All", "SaaS", "Business Systems", "Full Stack"],
+    slug: "fraud-shield-bd",
+    title: "FraudShield BD",
+    category: "Fraud Prevention & Reporting",
+    filters: ["Business Systems", "Full Stack"],
+    status: "Featured",
     stack: [
-      "Laravel 11",
-      "React 19",
-      "TypeScript",
-      "Vite",
-      "TanStack Query 5",
-      "Zustand",
-      "Tailwind CSS",
-      "MySQL 8",
-      "Laravel Sanctum",
-      "Recharts",
+      "Laravel 12",
+      "PHP 8.2+",
+      "Filament 5",
+      "Livewire 4",
+      "Tailwind CSS 4",
+      "MySQL 8.4",
+      "Sanctum",
+      "Spatie Permission",
+      "Pest",
+      "Larastan",
     ],
     description:
-      "Helps households, hostels & offices monitor electricity consumption, project monthly bills, detect usage spikes, and receive personalized energy-saving recommendations.",
+      "Bangladesh-focused fraud prevention, reporting and victim-assistance platform with privacy-safe number intelligence, guided evidence submission, case workflows and partner APIs.",
     features: [
-      "Property & room management",
-      "Appliance tracking with kWh computation",
-      "Versioned electricity tariffs",
-      "Daily/monthly consumption tracking",
-      "Meter reading overrides",
-      "Bill projection & history",
-      "High usage & spike alerts",
-      "Rule-based energy-saving recommendations",
-      "Admin analytics dashboard",
-      "Scheduled jobs & domain-driven architecture",
-      "43 Pest tests (unit + feature)",
+      "Privacy-safe phone, bKash & Nagad number lookup",
+      "Guided reporting with unique complaint references",
+      "Private evidence storage with integrity hashes and signed URLs",
+      "Case tracking, moderation & dispute workflows",
+      "Bilingual victim-assistance guides",
+      "Explainable mock risk rules with human review",
+      "RBAC staff and admin panels",
+      "Scoped partner API tokens and signed webhooks",
+      "Division-level aggregate suppression",
     ],
-    role: "Built full-stack solution with domain services (billing, consumption, alerts, recommendations) and React SPA.",
-    githubUrl: "https://github.com/KhalidHasan03/Smart-Energy-intelligence",
-  },
-  {
-    slug: "queuecare-smart-queue",
-    title: "QueueCare — Smart Queue & Serial Management",
-    category: "Healthcare Queue Management",
-    filters: ["All", "Business Systems", "Healthcare", "Full Stack"],
-    stack: ["Laravel 11", "Blade", "Vite", "MySQL", "Bootstrap", "Tailwind CSS"],
-    description:
-      "Digital token system for clinics, hospitals & diagnostic centers — registration, counters, live TV display, and operator workflow.",
-    features: [
-      "Service-based token generation",
-      "Counter assignment & operator workflow",
-      "Daily serials with atomic locking",
-      "Waiting/calling/serving/complete/skip/recall/cancel",
-      "Public live display",
-      "Receptionist, Operator, Display & Admin roles",
-      "RBAC with Super Admin bypass",
-      "Reports & history",
-    ],
-    role: "Designed queue rules, counter state machine, serial numbering, and RBAC.",
-    githubUrl: "https://github.com/KhalidHasan03/Smart-queue-management",
-  },
-  {
-    slug: "training-institute-erp-lms",
-    title: "Training Institute Management System (LMS + ERP)",
-    category: "Education Management",
-    filters: ["All", "Management", "Business Systems", "Full Stack"],
-    stack: ["Laravel 10", "Filament 3", "PHP 8.1+", "MySQL", "Blade", "Livewire"],
-    description:
-      "Unified LMS+ERP for training institutes/coaching centers — courses, batches, students, trainers, attendance, exams, payments, certificates.",
-    features: [
-      "Student & trainer portals",
-      "Filament 3 admin panel",
-      "Course & batch management",
-      "Enrollments",
-      "Class sessions & attendance",
-      "Learning materials & assignments",
-      "Exams, results & grading",
-      "Payments & outstanding tracking",
-      "Certificate generation & verification",
-      "Announcements",
-    ],
-    role: "Implemented full institute workflow with Filament admin and role-based portals.",
-    githubUrl: "https://github.com/KhalidHasan03/training-institute",
-  },
-  {
-    slug: "inventory-pro-pos",
-    title: "Inventory Pro — Inventory & POS System",
-    category: "Retail POS & Inventory",
-    filters: ["All", "Business Systems", "eCommerce", "Full Stack"],
-    stack: [
-      "Laravel 10",
-      "Tailwind CSS",
-      "Alpine.js",
-      "Chart.js",
-      "MySQL",
-      "Laravel Jetstream",
-    ],
-    description:
-      "All-in-one POS + inventory for retail/wholesale — products, sales, expenses, salaries, reports, VAT, low stock alerts.",
-    features: [
-      "AJAX POS cart & product search",
-      "Auto VAT calculation",
-      "Invoices & due payment tracking",
-      "Product/category/supplier management",
-      "Customer & employee management",
-      "Expense & salary tracking",
-      "Sales/profit reports & Excel export",
-      "Low stock alerts",
-      "Global search",
-      "Dashboard analytics",
-    ],
-    role: "Built POS, inventory, payroll & reporting flows.",
-    githubUrl: "https://github.com/KhalidHasan03/inventory_management_system",
+    problem:
+      "Victims of mobile financial service scams had no structured way to check reported numbers, submit evidence, or track a report without exposing personal information or making unverified accusations.",
+    solution:
+      "A modular monolith where a report is treated as an allegation requiring review, public statuses avoid accusations, evidence stays private, and case workflows keep investigators and partners in sync.",
+    architecture:
+      "Laravel 12 modular monolith with domain-owned modules under app/Modules, Filament 5 operations panels, Livewire 4 interactive UI, MySQL 8.4, Sanctum partner APIs, Pest tests and Larastan static analysis.",
+    challenges:
+      "Enforcing privacy-safe number lookup, aggregate suppression and human review so automated rules can prioritize work without publishing accusations.",
+    role: "Built the Laravel 12 modular monolith, reporting and case workflows, and quality tooling (Pest, Larastan, Pint).",
+    githubUrl: "https://github.com/KhalidHasan03/Fraud-Shield-BD",
   },
   {
     slug: "diu-hall-2",
     title: "DIU Hall-2 Management Portal",
     category: "Hostel / Hall Management",
     filters: ["Business Systems", "Management", "Full Stack"],
+    status: "Featured",
     stack: ["Laravel 12", "React 19", "TypeScript", "MySQL", "Tailwind CSS"],
     description:
-      "A complete digital management platform for Dhaka International University Hall-2 designed to streamline student and hall administration.",
+      "A role-based digital management platform for Dhaka International University Hall-2 covering student administration, meal booking, wallet billing and reporting.",
     features: [
       "Student Management",
       "Hall Administration",
@@ -218,138 +156,239 @@ export const projects: Project[] = [
       "Laravel 12 API backend with MySQL data model for students, meals, wallets and billing; React 19 + TypeScript frontend with role-based dashboards.",
     challenges:
       "Modeling meal cutoff rules and rate calculation so billing stays consistent, and keeping wallet transactions reconcilable with expenses.",
+    githubUrl: "https://github.com/KhalidHasan03/DIU-hall-2-portal",
   },
   {
-    slug: "greenora",
-    title: "Greenora",
-    category: "Multi-Vendor eCommerce",
-    filters: ["eCommerce", "Business Systems", "Full Stack"],
-    stack: ["Laravel 10", "MySQL", "Tailwind CSS", "jQuery", "Sanctum"],
-    description:
-      "Multi-vendor eCommerce platform with customer, seller and admin roles.",
-    features: [
-      "Product Management",
-      "Seller Dashboard",
-      "Product Approval",
-      "Orders",
-      "Order Tracking",
-      "Analytics",
-      "Messaging",
-      "Low Stock Alerts",
-      "PDF Receipts",
-      "Role-Based Functionality",
+    slug: "smart-energy-intelligence",
+    title: "Smart Energy Intelligence Platform",
+    category: "Energy Management / SaaS",
+    filters: ["SaaS", "Business Systems", "Full Stack"],
+    status: "Featured",
+    stack: [
+      "Laravel 11",
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "TanStack Query 5",
+      "Zustand",
+      "Tailwind CSS",
+      "MySQL 8",
+      "Laravel Sanctum",
+      "Recharts",
+      "Pest",
+      "Docker",
     ],
-    role: "Built backend modules, seller workflows and role-based access.",
+    description:
+      "Helps households, hostels and offices monitor electricity consumption, project monthly bills, detect usage spikes and receive personalized energy-saving recommendations.",
+    features: [
+      "Property & room management",
+      "Appliance tracking with kWh computation",
+      "Versioned electricity tariffs",
+      "Daily/monthly consumption tracking",
+      "Meter reading overrides",
+      "Bill projection & history",
+      "High usage & spike alerts",
+      "Rule-based energy-saving recommendations",
+      "Admin analytics dashboard",
+      "Scheduled jobs & domain-driven architecture",
+      "Docker Compose deployment",
+      "43 Pest tests (unit + feature)",
+    ],
+    role: "Designed the domain-driven backend, built consumption, billing, alert and recommendation services, and the React dashboard.",
     problem:
-      "Sellers needed storefronts and order tools while the marketplace needed product approval, analytics and consistent order tracking across customer, seller and admin roles.",
+      "Households and small offices had no structured way to monitor electricity usage, predict monthly bills or identify high-consumption patterns, leading to wasted energy and unexpected costs.",
     solution:
-      "A multi-vendor platform with seller dashboards, an admin product-approval flow, order tracking, low-stock alerts, messaging and PDF receipts for every order.",
+      "A full-stack platform blending appliance-level estimates with real meter readings, versioned tariff resolution, projected bills, alert rules and a pluggable recommendation engine.",
     architecture:
-      "Laravel 10 monolith with MySQL, Sanctum-authenticated areas per role, and Tailwind + jQuery interfaces for customers, sellers and admins.",
+      "Laravel 11 API backend with domain services (Billing, Consumption, Alerts, Recommendations), Sanctum auth and MySQL 8. React 19 + TypeScript SPA with Zustand, TanStack Query and Recharts. Deployed with Docker Compose.",
     challenges:
-      "Keeping seller, product-approval and order states consistent across three roles without leaking data between vendors.",
+      "Building hybrid consumption tracking that blends appliance estimates with real meter readings while keeping the recommendation engine extensible for future ML prediction.",
+    stats: [{ label: "Pest tests passing", value: "43" }],
+    highlight: [
+      "Domain-Driven Design",
+      "Hybrid Consumption Tracking",
+      "Pluggable Alert Rules",
+      "Docker Deployment",
+    ],
+    githubUrl: "https://github.com/KhalidHasan03/Smart-Energy-intelligence",
   },
   {
-    slug: "inventory-pro",
-    title: "Inventory Pro",
-    category: "Inventory + POS",
-    filters: ["Business Systems", "Management", "SaaS"],
-    stack: ["Laravel", "PHP", "MySQL", "Tailwind CSS", "Alpine.js", "Chart.js"],
+    slug: "agent-millow",
+    title: "Agent Millow",
+    category: "AI Agent Platform",
+    filters: ["AI", "SaaS", "Full Stack"],
+    status: "In development",
+    stack: [
+      "Laravel 12",
+      "PHP 8.2+",
+      "React 19",
+      "TypeScript",
+      "Vite 8",
+      "MySQL 8.4",
+      "Sanctum",
+      "PHPUnit",
+      "Larastan",
+    ],
     description:
-      "Inventory and point-of-sale system for retail operations with payroll, VAT and analytics.",
+      "Security-focused personal AI agent platform with conversations, user-scoped memory, tool orchestration, approval workflows, redaction and audit logging.",
+    features: [
+      "Conversations & message history with SSE streaming",
+      "Queued assistant generation",
+      "User-scoped memory",
+      "Tool registry with approval gating",
+      "Sensitive-data redaction",
+      "Structured audit logging",
+      "Request IDs, security headers & JSON API errors",
+      "Health endpoint & database name safety guard",
+      "PHPUnit tests, Larastan & offline evaluation",
+    ],
+    problem:
+      "Personal AI agents that call tools need strict boundaries so generated actions cannot bypass approvals, leak user data or operate without an audit trail.",
+    solution:
+      "A hardened Laravel 12 API and React 19 SPA where tool calls pass through an approval-gated registry, redaction and audit logging, with offline evaluation before public deployment.",
+    architecture:
+      "Laravel 12.70.1 API with Sanctum, MySQL 8.4.11, SSE streaming, queued generation and approval-gated tool orchestration; React 19 + TypeScript + Vite 8 frontend.",
+    challenges:
+      "Making tool orchestration safe by default with approval gates, redaction and auditable state transitions while keeping streaming conversations responsive.",
+    githubUrl: "https://github.com/KhalidHasan03/agent-millow",
+  },
+  {
+    slug: "training-institute-erp-lms",
+    title: "Training Institute Management System (LMS + ERP)",
+    category: "Education Management",
+    filters: ["Management", "Business Systems", "Full Stack"],
+    status: "Featured",
+    stack: [
+      "Laravel",
+      "Filament 3",
+      "Livewire",
+      "Spatie Permission",
+      "Sanctum",
+      "PHP 8.1+",
+      "MySQL",
+      "Tailwind CSS",
+      "Vite",
+    ],
+    description:
+      "Unified LMS + ERP for training institutes and coaching centers covering courses, batches, students, trainers, attendance, exams, payments and verifiable certificates.",
+    features: [
+      "Student & trainer portals",
+      "Filament 3 admin panel",
+      "Course & batch management",
+      "Enrollments & class scheduling",
+      "Attendance tracking",
+      "Learning materials & assignments",
+      "Exams, results & grading",
+      "Payments & outstanding dues",
+      "Certificate generation & public verification",
+      "Announcements & KPI dashboard",
+    ],
+    role: "Built course, batch, enrollment and certification modules with role-based portals and Filament resources.",
+    problem:
+      "Training institutes juggled courses, batches, enrollment, scheduling, attendance, exams, payments and certificates across disconnected tools.",
+    solution:
+      "A combined LMS + ERP built on Filament and Livewire with student and trainer portals, scheduling, attendance, materials, exams, payments, verifiable certificates and a KPI dashboard.",
+    architecture:
+      "Laravel with Filament 3 admin resources, Livewire components, Spatie Permission roles and Sanctum-secured API areas.",
+    challenges:
+      "Designing certificate issuance and public verification so credentials stay trustworthy and easy to check.",
+    githubUrl: "https://github.com/KhalidHasan03/training-institute",
+  },
+  {
+    slug: "queuecare-smart-queue",
+    title: "QueueCare — Smart Queue & Serial Management",
+    category: "Healthcare Queue Management",
+    filters: ["Business Systems", "Healthcare", "Full Stack"],
+    stack: ["Laravel", "PHP", "MySQL", "Blade", "Livewire", "Bootstrap", "Tailwind CSS"],
+    description:
+      "Digital token system for clinics, hospitals and diagnostic centers — registration, counters, live display, priority queuing and operator workflow.",
+    features: [
+      "Service-based token generation",
+      "Counter assignment & operator workflow",
+      "Daily serials with atomic locking",
+      "Waiting/calling/serving/complete/skip/recall/cancel",
+      "Public live display & priority queuing",
+      "Receptionist, Operator, Display & Admin roles",
+      "RBAC with Super Admin bypass",
+      "SMS notifications, reports & history",
+    ],
+    role: "Designed queue rules, counter state machine, serial numbering and RBAC.",
+    problem:
+      "Clinics and diagnostic centers relied on paper tokens and manual queue management, causing long wait times, patient confusion and inefficient counter operations.",
+    solution:
+      "A digital queue management system with real-time token display, counter assignment, priority queuing, notifications and analytics for queue performance.",
+    architecture:
+      "Laravel backend with atomic serial numbering and RBAC, Livewire and Blade interfaces for counters and public displays, MySQL for queue and token state.",
+    challenges:
+      "Ensuring real-time token updates across multiple counters without race conditions and maintaining queue integrity during peak hours.",
+    githubUrl: "https://github.com/KhalidHasan03/Smart-queue-management",
+  },
+  {
+    slug: "inventory-pro-pos",
+    title: "Inventory Pro — Inventory & POS System",
+    category: "Retail POS & Inventory",
+    filters: ["Business Systems", "eCommerce", "Full Stack"],
+    stack: [
+      "Laravel",
+      "PHP",
+      "MySQL",
+      "Tailwind CSS",
+      "Alpine.js",
+      "Chart.js",
+      "Laravel Jetstream",
+    ],
+    description:
+      "All-in-one POS + inventory for retail and wholesale — products, sales, expenses, payroll, VAT, low stock alerts and reporting.",
+    features: [
+      "AJAX POS cart & product search",
+      "Auto VAT calculation",
+      "Invoices & due payment tracking",
+      "Product/category/supplier management",
+      "Customer & employee management",
+      "Expense & salary tracking",
+      "Sales/profit reports & Excel export",
+      "Low stock alerts & global search",
+      "Chart.js dashboard analytics",
+    ],
+    role: "Designed inventory and sales data model and built POS, billing, payroll and reporting flows.",
     problem:
       "Retail shops tracked products, stock, counter sales, employee payroll and VAT in separate places, so daily closing and reporting took too long.",
     solution:
       "One system combining product and stock management with a POS terminal, invoices, employee management, payroll, expense tracking, VAT handling and Chart.js analytics.",
     architecture:
       "Laravel + MySQL backend with Alpine.js interactive UI, Tailwind styling and Chart.js reporting views.",
-    role: "Designed inventory and sales data model and built POS, billing and reporting flows.",
     challenges:
       "Keeping stock deductions atomic at sale time so inventory counts never drift from recorded sales.",
-    features: [
-      "Product Management",
-      "Inventory",
-      "Stock",
-      "POS",
-      "Sales",
-      "Invoices",
-      "Employee Management",
-      "Payroll",
-      "Expenses",
-      "VAT",
-      "Reports",
-      "Analytics",
-    ],
-  },
-  {
-    slug: "tims",
-    title: "Training Institute Management System",
-    category: "LMS + ERP",
-    filters: ["Business Systems", "Management", "SaaS"],
-    stack: [
-      "Laravel",
-      "PHP",
-      "Filament",
-      "Livewire",
-      "Spatie Permission",
-      "Sanctum",
-      "Tailwind",
-      "Vite",
-    ],
-    description:
-      "LMS and ERP for training institutes covering courses, batches, portals and certification.",
-    problem:
-      "Training institutes juggled courses, batches, enrollment, scheduling, attendance, exams, payments and certificates across disconnected tools.",
-    solution:
-      "A combined LMS + ERP built on Filament and Livewire with student and trainer portals, batch scheduling, attendance, learning materials, exams, payments, verifiable certificates and a KPI dashboard.",
-    architecture:
-      "Laravel with Filament admin resources, Livewire components, Spatie Permission roles and Sanctum-secured API areas.",
-    role: "Built course, batch, enrollment and certification modules with role-based portals.",
-    challenges:
-      "Designing certificate issuance and public verification so credentials stay trustworthy and easy to check.",
-    features: [
-      "Course Management",
-      "Batch Management",
-      "Student Enrollment",
-      "Student Portal",
-      "Trainer Dashboard",
-      "Scheduling",
-      "Attendance",
-      "Learning Materials",
-      "Exams",
-      "Payments",
-      "Certificates",
-      "Certificate Verification",
-      "KPI Dashboard",
-    ],
+    githubUrl: "https://github.com/KhalidHasan03/inventory_management_system",
   },
   {
     slug: "learn-with-ai",
     title: "Learn With AI",
     category: "AI Education",
     filters: ["AI", "SaaS", "Full Stack"],
-    stack: ["Laravel", "React", "AI Integration"],
+    stack: ["Laravel", "React", "JavaScript", "Tailwind CSS", "OpenAI GPT-3.5 Turbo"],
     description:
-      "AI-powered learning platform with tutoring, smart notes and study planning.",
+      "AI-powered e-learning platform combining IELTS preparation, AI tutoring, smart notes, quizzes, study planning and gamification.",
+    features: [
+      "AI chat tutor with voice input & text-to-speech",
+      "AI notes and quiz generation",
+      "7-day AI study planner & career roadmap",
+      "IELTS writing and speaking practice with band feedback",
+      "Vocabulary builder",
+      "XP, levels, streaks, badges & leaderboard",
+      "Mock AI mode without an OpenAI API key",
+      "Admin dashboard & course management",
+    ],
+    role: "Designed learning flows and built the Laravel + React integration around AI services.",
     problem:
       "Static course content treats every learner the same, with no personal guidance, notes or study structure.",
     solution:
       "An AI tutor with personalized learning paths, smart notes, interactive quizzes, study planning, career roadmaps and voice interaction, backed by Laravel services and a React frontend.",
     architecture:
       "Laravel backend orchestrating AI integration endpoints with a React client for tutor chat, notes, quizzes and planning views.",
-    role: "Designed learning flows and built the Laravel + React integration around AI services.",
     challenges:
       "Shaping AI responses into structured learning artifacts — notes, quizzes, roadmaps — that stay useful and reviewable.",
-    features: [
-      "AI Tutor",
-      "Personalized Learning",
-      "Smart Notes",
-      "Interactive Quizzes",
-      "Study Planning",
-      "Career Roadmap",
-      "Courses",
-      "Voice Interaction",
-    ],
+    githubUrl: "https://github.com/KhalidHasan03/learn_with_AI",
   },
   {
     slug: "crm-platform",
@@ -370,48 +409,22 @@ export const projects: Project[] = [
       "Zod",
     ],
     description:
-      "Business CRM with versioned API design, authentication and tested architecture.",
+      "Business CRM with a versioned REST API, Sanctum authentication and a typed, validated React frontend.",
     problem:
       "Business pipelines need a structured, validated API that a typed frontend can consume reliably — without that contract, integrations break on every change.",
     solution:
-      "A versioned REST API (approximately 38 v1 endpoints) with Sanctum authentication, Zod-validated React Hook Form inputs, TanStack Query data layer and 48 passing automated tests guarding the contract.",
-    role: "Designed the API surface, authentication, validation and frontend integration with test coverage.",
+      "A versioned REST API with Sanctum authentication, Zod-validated React Hook Form inputs and a TanStack Query data layer.",
+    role: "Designed the API surface, authentication, validation and frontend integration.",
     features: [
       "API Design",
       "Authentication",
       "Frontend Integration",
       "Validation",
-      "Testing",
       "Architecture",
     ],
-    architecture: "Approximately 38 API v1 endpoints.",
-    stats: [{ label: "Automated tests passing", value: "48" }],
-    highlight: ["API Design", "Authentication", "Validation", "Testing"],
-  },
-  {
-    slug: "property-booking",
-    title: "Property Booking System",
-    category: "Booking Platform",
-    filters: ["Business Systems", "SaaS", "Full Stack"],
-    stack: ["Laravel", "React", "MySQL", "Sanctum", "Shadcn UI"],
-    description:
-      "Booking platform with property management, authentication and payment architecture.",
-    problem:
-      "Property owners and guests needed one place to list properties, handle bookings and process payments without manual coordination.",
-    solution:
-      "A booking platform with property management, Sanctum-secured authentication, typed API communication between React and Laravel, and a structured payment architecture.",
-    architecture:
-      "Laravel API with MySQL booking model and React + Shadcn UI frontend over Sanctum authentication.",
-    role: "Built booking flows, API communication and payment architecture.",
-    challenges:
-      "Preventing double-booking with correct availability checks and keeping payment state aligned with reservations.",
-    features: [
-      "Property Management",
-      "Booking",
-      "Authentication",
-      "API Communication",
-      "Payment Architecture",
-    ],
+    architecture: "Versioned Laravel REST API consumed by a typed React 19 + TypeScript client.",
+    highlight: ["API Design", "Authentication", "Validation", "Architecture"],
+    githubUrl: "https://github.com/KhalidHasan03/business-CRM-platform",
   },
   {
     slug: "cpt-oms",
@@ -420,15 +433,14 @@ export const projects: Project[] = [
     filters: ["Healthcare", "Business Systems", "Full Stack"],
     stack: ["Laravel", "PHP", "MySQL", "Tailwind CSS", "Blade"],
     description:
-      "Cancer Patient Treatment & Oncology Management System — a comprehensive platform for managing oncology workflows, patient records, treatment plans and clinical operations.",
+      "Cancer Patient Treatment & Oncology Management System — managing oncology workflows, patient records, treatment plans and clinical operations.",
     problem:
       "Oncology departments juggle patient records, treatment cycles, medication schedules, lab results and doctor appointments across fragmented paper-based systems, leading to delays and data inconsistencies.",
     solution:
       "A centralized oncology management system with patient registration, treatment plan tracking, chemotherapy session scheduling, medication management, lab result integration and doctor dashboards for real-time clinical visibility.",
     architecture:
       "Laravel backend with MySQL data model for patients, treatments, medications and appointments; Blade + Tailwind interfaces for doctors, nurses and administrative staff.",
-    role:
-      "Designed patient and treatment data models, built scheduling and medication tracking modules.",
+    role: "Designed patient and treatment data models, built scheduling and medication tracking modules.",
     challenges:
       "Modeling complex treatment cycles with multiple sessions, dosage calculations and ensuring data integrity across concurrent clinical workflows.",
     features: [
@@ -442,52 +454,54 @@ export const projects: Project[] = [
       "Clinical Reporting",
       "Role-Based Access",
     ],
+    githubUrl: "https://github.com/KhalidHasan03/Cancer-Patient-Treatment-Oncology-Management-System-CPT-OMS-",
   },
   {
-    slug: "smart-queue",
-    title: "Smart Queue & Serial Management",
-    category: "Queue Management",
-    filters: ["Business Systems", "SaaS", "Management"],
-    stack: ["Laravel", "PHP", "MySQL", "Tailwind CSS", "Livewire"],
+    slug: "greenora",
+    title: "Greenora",
+    category: "Multi-Vendor eCommerce",
+    filters: ["eCommerce", "Business Systems", "Full Stack"],
+    stack: ["Laravel", "MySQL", "Tailwind CSS", "jQuery", "Sanctum"],
     description:
-      "A scalable Laravel-based queue and serial management platform for clinics, hospitals, diagnostic centers and service-based organizations, enabling digital token management and counter operations.",
-    problem:
-      "Clinics and diagnostic centers relied on paper tokens and manual queue management, causing long wait times, patient confusion and inefficient counter operations.",
-    solution:
-      "A digital queue management system with real-time token display, counter assignment, priority queuing, SMS notifications and analytics dashboards for queue performance monitoring.",
-    architecture:
-      "Laravel + Livewire for real-time UI updates, MySQL for queue and token data, Tailwind CSS for responsive counter displays and admin dashboards.",
-    role:
-      "Built the queue engine, token generation system and real-time counter management.",
-    challenges:
-      "Ensuring real-time token updates across multiple counters without race conditions and maintaining queue integrity during peak hours.",
+      "Multi-vendor eCommerce platform with customer, seller and admin roles, product approval, order tracking and PDF receipts.",
     features: [
-      "Digital Token System",
-      "Counter Management",
-      "Priority Queuing",
-      "Real-Time Display",
-      "SMS Notifications",
-      "Analytics Dashboard",
-      "Multi-Location Support",
-      "Patient History",
+      "Product Management",
+      "Seller Dashboard",
+      "Product Approval",
+      "Orders",
+      "Order Tracking",
+      "Analytics",
+      "Messaging",
+      "Low Stock Alerts",
+      "PDF Receipts",
+      "Role-Based Functionality",
     ],
+    role: "Built backend modules, seller workflows and role-based access.",
+    problem:
+      "Sellers needed storefronts and order tools while the marketplace needed product approval, analytics and consistent order tracking across customer, seller and admin roles.",
+    solution:
+      "A multi-vendor platform with seller dashboards, an admin product-approval flow, order tracking, low-stock alerts, messaging and PDF receipts for every order.",
+    architecture:
+      "Laravel monolith with MySQL, Sanctum-authenticated areas per role, and Tailwind + jQuery interfaces for customers, sellers and admins.",
+    challenges:
+      "Keeping seller, product-approval and order states consistent across three roles without leaking data between vendors.",
+    githubUrl: "https://github.com/KhalidHasan03/greenora_ecom",
   },
   {
     slug: "income-expense-tracker",
     title: "Income & Expense Tracker",
     category: "Financial Management",
     filters: ["Business Systems", "Management"],
-    stack: ["Laravel", "PHP", "MySQL", "Tailwind CSS", "Chart.js"],
+    stack: ["Laravel", "Blade", "PHP", "MySQL", "Tailwind CSS", "Chart.js"],
     description:
-      "Modern role-based income & expense tracker with daily, monthly and yearly records for streamlined financial management.",
+      "Role-based income and expense tracker with daily, monthly and yearly records, categorized entries and Chart.js visualizations.",
     problem:
       "Individuals and small businesses tracked income and expenses in spreadsheets or notebooks, making it hard to spot trends, generate reports and maintain accurate financial records.",
     solution:
       "A role-based financial tracking system with categorized income and expense entries, daily/monthly/yearly summaries, Chart.js visualizations and exportable reports.",
     architecture:
       "Laravel backend with MySQL for transaction data, role-based access for multiple users and Chart.js for interactive financial dashboards.",
-    role:
-      "Designed the financial data model and built reporting and visualization modules.",
+    role: "Designed the financial data model and built reporting and visualization modules.",
     challenges:
       "Ensuring accurate running totals across date ranges and handling concurrent entries without data corruption.",
     features: [
@@ -501,87 +515,7 @@ export const projects: Project[] = [
       "Export Reports",
       "Role-Based Access",
     ],
-  },
-  {
-    slug: "ai-education",
-    title: "AI Education Platform",
-    category: "AI Education",
-    filters: ["AI", "SaaS", "Full Stack"],
-    stack: ["Laravel", "PHP", "AI Integration", "MySQL", "Tailwind CSS"],
-    description:
-      "AI-powered learning platform built with Laravel for smart education and student progress tracking.",
-    problem:
-      "Traditional education platforms deliver one-size-fits-all content with no adaptive learning paths, making it difficult for students to learn at their own pace.",
-    solution:
-      "An AI-driven education platform that generates personalized learning content, tracks student progress, adapts course difficulty based on performance and provides intelligent tutoring assistance.",
-    architecture:
-      "Laravel backend orchestrating AI services for content generation and adaptation, MySQL for course and progress data, Tailwind CSS for clean learning interfaces.",
-    role:
-      "Built the AI content generation pipeline and student progress tracking system.",
-    challenges:
-      "Designing AI prompts that produce educational content at the right difficulty level and tracking learning outcomes across diverse subjects.",
-    features: [
-      "AI Content Generation",
-      "Personalized Learning",
-      "Progress Tracking",
-      "Adaptive Difficulty",
-      "Student Dashboard",
-      "Course Management",
-      "Assessment System",
-      "Learning Analytics",
-    ],
-  },
-  {
-    slug: "smart-energy",
-    title: "Smart Energy Intelligence",
-    category: "Energy Management",
-    filters: ["Business Systems", "SaaS", "Full Stack"],
-    stack: [
-      "Laravel 11",
-      "React 19",
-      "TypeScript",
-      "MySQL 8",
-      "Sanctum",
-      "TanStack Query",
-      "Zustand",
-      "Recharts",
-      "Tailwind CSS",
-      "Pest",
-    ],
-    description:
-      "Production-ready energy monitoring platform that helps households, hostels and offices track electricity consumption, estimate bills and receive personalized energy-saving recommendations.",
-    problem:
-      "Households and small offices had no structured way to monitor electricity usage, predict monthly bills or identify high-consumption patterns, leading to wasted energy and unexpected costs.",
-    solution:
-      "A full-stack platform with appliance-level kWh tracking, versioned tariff resolution, daily and monthly consumption dashboards, projected bill estimation, meter reading overrides, alert rules for high usage and a rule-based recommendation engine for energy savings.",
-    architecture:
-      "Laravel 11 API backend with domain-driven services (Billing, Consumption, Alerts, Recommendations), Sanctum token auth and MySQL 8. React 19 + TypeScript SPA with Zustand auth store, TanStack Query data layer and Recharts visualizations. Deployed with Docker Compose.",
-    role:
-      "Designed the domain-driven backend architecture, built consumption calculation services, alert and recommendation engines, and the React dashboard with typed API integration.",
-    challenges:
-      "Building a hybrid consumption tracking system that blends appliance-level estimates with real meter readings, and designing a pluggable recommendation engine that stays extensible for future ML prediction integration.",
-    features: [
-      "Appliance Management",
-      "Consumption Tracking",
-      "Bill Projection",
-      "Meter Readings",
-      "Tariff Versioning",
-      "Dashboard Analytics",
-      "Alert Engine",
-      "Recommendation Engine",
-      "Admin Panel",
-      "Docker Deployment",
-    ],
-    stats: [
-      { label: "Automated tests passing", value: "43" },
-      { label: "API endpoints", value: "38+" },
-    ],
-    highlight: [
-      "Domain-Driven Design",
-      "Hybrid Consumption Tracking",
-      "Pluggable Alert Rules",
-      "Docker Deployment",
-    ],
+    githubUrl: "https://github.com/KhalidHasan03/Income-Expense-Tracker",
   },
   {
     slug: "restaurent",
@@ -597,8 +531,7 @@ export const projects: Project[] = [
       "A custom-built restaurant platform with a themed frontend showcasing the menu, categories and gallery, an ordering system with status tracking, and a full admin panel for menu, orders, banners and site settings.",
     architecture:
       "Laravel 10 monolith with Blade templating, MySQL for menu and order data, Bootstrap 5 for responsive design and an admin dashboard with role-based access.",
-    role:
-      "Built the menu management system, order processing flow and admin panel with site settings and banner management.",
+    role: "Built the menu management system, order processing flow and admin panel with site settings and banner management.",
     challenges:
       "Designing a visually distinctive dark royal theme while maintaining usability and building an order lifecycle that handles status transitions cleanly.",
     features: [
@@ -612,35 +545,7 @@ export const projects: Project[] = [
       "Site Settings",
       "Responsive Design",
     ],
-  },
-  {
-    slug: "ai-desktop-assistant",
-    title: "AI Desktop Assistant",
-    category: "AI Automation",
-    filters: ["AI", "Full Stack"],
-    stack: ["Laravel", "PHP", "AI Integration", "Voice Processing"],
-    description:
-      "Desktop-based AI assistant with voice interaction, natural language processing and automated task execution for productivity and workflow management.",
-    problem:
-      "Repetitive desktop tasks and information lookup required manual effort, context switching between applications and lacked a unified interface for voice-driven interaction.",
-    solution:
-      "An AI-powered desktop assistant that processes voice commands, understands natural language intent, executes tasks like web searches, file operations and reminders, and provides conversational responses.",
-    architecture:
-      "Laravel backend orchestrating AI and voice processing services, with a desktop interface for real-time interaction and task management.",
-    role:
-      "Built the AI intent processing pipeline, voice command handling and task execution engine.",
-    challenges:
-      "Achieving reliable voice recognition accuracy and mapping natural language intent to concrete system actions while maintaining responsive real-time interaction.",
-    features: [
-      "Voice Commands",
-      "Natural Language Processing",
-      "Task Automation",
-      "Web Search",
-      "File Operations",
-      "Reminders",
-      "Conversational AI",
-      "Intent Recognition",
-    ],
+    githubUrl: "https://github.com/KhalidHasan03/Restaurent",
   },
   {
     slug: "multi-vendor-ecommerce",
@@ -656,8 +561,7 @@ export const projects: Project[] = [
       "A multi-vendor ecommerce platform with separate admin and vendor dashboards, role-based authentication, product and category management, order processing, vendor approval workflows and a clean MVC architecture.",
     architecture:
       "Laravel MVC architecture with MySQL, role-based auth for admin, vendor and customer roles, Blade + Bootstrap interfaces and structured database design for scalability.",
-    role:
-      "Designed the multi-role authentication system, vendor management module and order processing pipeline.",
+    role: "Designed the multi-role authentication system, vendor management module and order processing pipeline.",
     challenges:
       "Ensuring data isolation between vendors so products and orders stay siloed per vendor while maintaining a unified admin view across the entire marketplace.",
     features: [
@@ -672,34 +576,6 @@ export const projects: Project[] = [
       "Shopping Cart",
       "Checkout System",
     ],
-  },
-  {
-    slug: "java-chat",
-    title: "Java Client-Server Chat",
-    category: "Real-Time Communication",
-    filters: ["Full Stack"],
-    stack: ["Java", "Socket Programming", "Multithreading"],
-    description:
-      "Console-based real-time chat application using Java socket programming with multi-client support, message broadcasting and server-managed user sessions.",
-    problem:
-      "Real-time text communication between multiple users requires handling concurrent connections, message routing and session management without a centralized chat service.",
-    solution:
-      "A client-server chat system where the server manages user connections, broadcasts messages to all connected clients and handles new user registration, with console-based input/output for both client and server interfaces.",
-    architecture:
-      "Java socket-based client-server architecture with multithreaded server handling concurrent client connections, message broadcasting and user session management.",
-    role:
-      "Built the server-side connection handling, message broadcasting logic and client communication protocol.",
-    challenges:
-      "Managing concurrent socket connections safely with multithreading and ensuring message delivery consistency across all connected clients.",
-    features: [
-      "Multi-Client Support",
-      "Real-Time Messaging",
-      "Message Broadcasting",
-      "User Session Management",
-      "Server Console",
-      "Client Console",
-      "Connection Handling",
-      "Concurrent Processing",
-    ],
+    githubUrl: "https://github.com/KhalidHasan03/laravel-multiVendor-ecommerce",
   },
 ];

@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Project } from "../data/projects";
+import { GithubIcon } from "./icons";
 import Badge from "./ui/Badge";
 import ProjectPreview from "./ProjectPreview";
 
@@ -27,7 +28,7 @@ export function SpotlightCard({
       <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-2 lg:gap-10">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <Badge tone="accent">Featured</Badge>
+            <Badge tone="accent">{project.status ?? "Featured"}</Badge>
             <span className="font-mono text-[11px] tracking-[0.18em] text-faint uppercase">
               {project.category}
             </span>
@@ -53,17 +54,32 @@ export function SpotlightCard({
                 {f}
               </li>
             ))}
-            <li className="font-mono text-xs text-faint">
-              +{project.features.length - 6} more
-            </li>
+            {project.features.length > 6 ? (
+              <li className="font-mono text-xs text-faint">
+                +{project.features.length - 6} more
+              </li>
+            ) : null}
           </ul>
-          <button
-            type="button"
-            onClick={() => onOpen(project)}
-            className="mt-6 inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg bg-accent px-6 text-sm font-semibold text-[#04121a] transition-all hover:bg-cyan-300 hover:shadow-[0_0_28px_rgba(34,211,238,0.35)]"
-          >
-            View Case Study <ArrowRight className="h-4 w-4" />
-          </button>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => onOpen(project)}
+              className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg bg-accent px-6 text-sm font-semibold text-[#04121a] transition-all hover:bg-cyan-300 hover:shadow-[0_0_28px_rgba(34,211,238,0.35)]"
+            >
+              View Case Study <ArrowRight className="h-4 w-4" />
+            </button>
+            {project.githubUrl ? (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} on GitHub`}
+                className="card-line inline-flex h-11 items-center gap-2 rounded-lg bg-panel/60 px-4 text-sm font-medium text-ink transition-colors hover:border-cyan-400/40 hover:text-accent"
+              >
+                <GithubIcon className="h-4 w-4" /> GitHub
+              </a>
+            ) : null}
+          </div>
         </div>
         <button
           type="button"
@@ -106,9 +122,16 @@ export function ProjectCard({
         />
       </button>
       <div className="flex flex-1 flex-col p-5">
-        <p className="font-mono text-[11px] tracking-[0.18em] text-accent uppercase">
-          {project.category}
-        </p>
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="font-mono text-[11px] tracking-[0.18em] text-accent uppercase">
+            {project.category}
+          </p>
+          {project.status ? (
+            <span className="rounded-full border border-cyan-400/30 bg-cyan-400/[0.07] px-2 py-0.5 font-mono text-[10px] text-accent2">
+              {project.status}
+            </span>
+          ) : null}
+        </div>
         <h3 className="mt-2 text-lg font-bold tracking-tight">{project.title}</h3>
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">
           {project.description}
@@ -137,13 +160,26 @@ export function ProjectCard({
             {project.features.length} modules engineered
           </p>
         )}
-        <button
-          type="button"
-          onClick={() => onOpen(project)}
-          className="mt-4 inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-accent"
-        >
-          View case study <ArrowUpRight className="h-4 w-4" />
-        </button>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4">
+          <button
+            type="button"
+            onClick={() => onOpen(project)}
+            className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-accent"
+          >
+            View case study <ArrowUpRight className="h-4 w-4" />
+          </button>
+          {project.githubUrl ? (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.title} on GitHub`}
+              className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted transition-colors hover:text-accent"
+            >
+              <GithubIcon className="h-3.5 w-3.5" /> Source
+            </a>
+          ) : null}
+        </div>
       </div>
     </motion.article>
   );

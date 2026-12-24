@@ -1,8 +1,8 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ExternalLink, X } from "lucide-react";
-import { GithubIcon } from "./icons";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import type { Project } from "../data/projects";
+import { GithubIcon } from "./icons";
 
 function Block({ title, text }: { title: string; text: string }) {
   return (
@@ -23,19 +23,51 @@ export default function ProjectModal({
   onClose: () => void;
 }) {
   const reduce = useReducedMotion();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const previousFocus = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!project) return;
+    previousFocus.current = document.activeElement as HTMLElement | null;
     document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        onCloseRef.current();
+        return;
+      }
+      if (e.key !== "Tab" || !dialogRef.current) return;
+      const focusables = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      );
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
+
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
+      previousFocus.current?.focus();
     };
-  }, [project, onClose]);
+  }, [project]);
 
   return (
     <AnimatePresence>
@@ -46,13 +78,14 @@ export default function ProjectModal({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22 }}
           className="fixed inset-0 z-[80] flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-6"
-          onClick={onClose}
+          onClick={() => onCloseRef.current()}
           role="presentation"
         >
           <motion.div
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
-            aria-label={`${project.title} case study`}
+            aria-labelledby="project-modal-title"
             initial={reduce ? false : { opacity: 0, y: 40, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? undefined : { opacity: 0, y: 24, scale: 0.98 }}
@@ -62,10 +95,20 @@ export default function ProjectModal({
           >
             <div className="sticky top-0 flex items-start justify-between gap-4 border-b border-line bg-abyss/95 p-6 backdrop-blur sm:p-8">
               <div>
-                <p className="font-mono text-[11px] tracking-[0.22em] text-accent uppercase">
-                  {project.category}
-                </p>
-                <h3 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="font-mono text-[11px] tracking-[0.22em] text-accent uppercase">
+                    {project.category}
+                  </p>
+                  {project.status ? (
+                    <span className="rounded-full border border-cyan-400/30 bg-cyan-400/[0.07] px-2.5 py-0.5 font-mono text-[10px] text-accent2">
+                      {project.status}
+                    </span>
+                  ) : null}
+                </div>
+                <h3
+                  id="project-modal-title"
+                  className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl"
+                >
                   {project.title}
                 </h3>
                 <div className="mt-3 flex flex-wrap gap-1.5">
@@ -106,9 +149,9 @@ export default function ProjectModal({
                 )}
               </div>
               <button
+                ref={closeRef}
                 type="button"
-                onClick={onClose}
-                autoFocus
+                onClick={() => onCloseRef.current()}
                 aria-label="Close case study"
                 className="card-line flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-panel/60 text-muted transition-colors hover:border-cyan-400/40 hover:text-ink"
               >

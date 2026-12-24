@@ -1,0 +1,54 @@
+name: Sync GitHub Repositories
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: github-repo-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Sync repositories
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-github-repos.mjs
+
+      - name: Commit updated data
+        run: |
+          if git diff --quiet -- src/data/github-repos.json; then
+            echo "No repository changes detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/github-repos.json
+          git commit -m "chore: sync GitHub repositories"
+          git push
+          echo "SYNC_CHANGED=true" >> "$GITHUB_ENV"
+
+      - name: Trigger Netlify deploy
+        if: ${{ env.SYNC_CHANGED == 'true' }}
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -n "$NETLIFY_BUILD_HOOK" ]; then
+            curl -fsS -X POST "$NETLIFY_BUILD_HOOK"
+          else
+            echo "NETLIFY_BUILD_HOOK not configured; relying on Netlify git integration."
+          fi

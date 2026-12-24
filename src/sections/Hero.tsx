@@ -8,13 +8,17 @@ import Container from "../components/Container";
 import { FacebookIcon, GithubIcon, LinkedinIcon } from "../components/icons";
 import Badge from "../components/ui/Badge";
 import { profile } from "../data/profile";
+import { projects } from "../data/projects";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const STATS = [
-  { value: "7+", label: "Featured systems" },
-  { value: "48", label: "Automated tests passing" },
-  { value: "23+", label: "GitHub repositories" },
+  { value: String(projects.length), label: "Curated case studies" },
+  {
+    value: String(projects.filter((p) => p.githubUrl).length),
+    label: "GitHub-linked projects",
+  },
+  { value: "35", label: "Public GitHub repos" },
 ] as const;
 
 function Tech({ children }: { children: React.ReactNode }) {
@@ -64,7 +68,8 @@ export default function Hero() {
                 animate={{ y: "0%" }}
                 transition={{ delay: 0.12, duration: 0.85, ease: EASE }}
               >
-                Built for <span className="text-outline">Scale.</span>
+                Laravel{" "}
+                <span className="text-outline">Full-Stack.</span>
               </motion.span>
             </span>
             <span className="mask-line">
@@ -76,7 +81,7 @@ export default function Hero() {
               >
                 Built for{" "}
                 <span className="gradient-text animate-gradient font-serif font-normal italic tracking-normal">
-                  Impact.
+                  Business Systems.
                 </span>
               </motion.span>
             </span>
@@ -94,7 +99,7 @@ export default function Hero() {
               <Badge>{profile.tertiaryTitle}</Badge>
             </div>
             <p className="mt-6 max-w-xl leading-relaxed text-muted">
-              I&apos;m a Laravel Backend Developer focused on building scalable
+              I&apos;m a Laravel Full-Stack Developer focused on building scalable
               web applications, REST APIs and business management systems with{" "}
               <Tech>Laravel</Tech> <Tech>PHP</Tech> <Tech>MySQL</Tech> and{" "}
               <Tech>React</Tech>.
@@ -119,6 +124,17 @@ export default function Hero() {
               Let&apos;s Work Together <ArrowUpRight className="h-4 w-4" />
             </Link>
           </motion.div>
+
+          <motion.p
+            {...rise(0.32)}
+            className="mt-4 flex items-center gap-2 font-mono text-[11px] tracking-wide text-accent2"
+          >
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute h-full w-full animate-ping rounded-full bg-teal-400/60" />
+              <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
+            </span>
+            Open to remote full-time &amp; freelance collaborations
+          </motion.p>
 
           <motion.div
             {...rise(0.36)}

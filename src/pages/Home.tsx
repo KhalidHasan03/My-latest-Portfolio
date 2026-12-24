@@ -7,12 +7,19 @@ import Reveal from "../components/Reveal";
 import SectionHeader from "../components/ui/SectionHeader";
 import TechTicker from "../components/TechTicker";
 import { projects, type Project } from "../data/projects";
+import { usePageMeta } from "../hooks/usePageMeta";
 import Hero from "../sections/Hero";
 import Services, { CtaBanner } from "../sections/Services";
 
 export default function Home() {
+  usePageMeta({
+    title: "Khalid Hasan Shafi | Laravel & React Full-Stack Developer",
+    description:
+      "Khalid Hasan Shafi — Laravel Full-Stack Developer building scalable web applications, REST APIs and business management systems with Laravel, PHP, MySQL and React.",
+    path: "/",
+  });
   const [selected, setSelected] = useState<Project | null>(null);
-  const featured = projects[0];
+  const featured = projects.find((p) => p.slug === "qalbiquran") ?? projects[0];
 
   return (
     <>
