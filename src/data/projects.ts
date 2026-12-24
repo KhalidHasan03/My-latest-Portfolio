@@ -23,6 +23,9 @@ export interface Project {
   challenges?: string;
   highlight?: string[];
   stats?: { label: string; value: string }[];
+  githubUrl?: string;
+  liveUrl?: string;
+  image?: string;
 }
 
 export const projectFilters: ProjectFilter[] = [
@@ -37,6 +40,151 @@ export const projectFilters: ProjectFilter[] = [
 ];
 
 export const projects: Project[] = [
+  {
+    slug: "qalbiquran",
+    title: "QalbiQuran",
+    category: "Quran Learning & Habit Tracking",
+    filters: ["SaaS", "Full Stack"],
+    stack: [
+      "Laravel 12",
+      "Filament 4",
+      "PHP 8.2+",
+      "Laravel Sanctum",
+      "MySQL",
+      "React 19",
+      "TypeScript",
+      "Vite 8",
+      "React Router 7",
+      "TanStack Query 5",
+      "Zustand",
+      "Tailwind CSS 4",
+      "Axios",
+      "Lucide React",
+    ],
+    description: "Multilingual Quran reader + habit-tracking portal with streaks, goals, bookmarks, notes, achievements, leaderboard, friends. Laravel API + Filament admin + React SPA.",
+    features: [
+      "Multilingual Quran reader (Arabic, English & Bangla translations)",
+      "Verse-by-verse audio with multiple reciters",
+      "114 surahs, 6236 ayahs with Al Qur'an Cloud data",
+      "User auth with email verification & password reset",
+      "Daily streaks, reading goals & progress tracking",
+      "Bookmarks, notes & personal reading history",
+      "Achievements, leaderboard & friends system",
+      "Role-based access (students & admins)",
+      "Filament 4 admin panel with contact inbox & user management",
+      "Sanctum SPA cookie authentication",
+    ],
+    githubUrl: "https://github.com/KhalidHasan03/QalbiQuran",
+  },
+  {
+    slug: "smart-energy-intelligence",
+    title: "Smart Energy Intelligence Platform",
+    category: "Energy Management / SaaS",
+    filters: ["All", "SaaS", "Business Systems", "Full Stack"],
+    stack: [
+      "Laravel 11",
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "TanStack Query 5",
+      "Zustand",
+      "Tailwind CSS",
+      "MySQL 8",
+      "Laravel Sanctum",
+      "Recharts",
+    ],
+    description:
+      "Helps households, hostels & offices monitor electricity consumption, project monthly bills, detect usage spikes, and receive personalized energy-saving recommendations.",
+    features: [
+      "Property & room management",
+      "Appliance tracking with kWh computation",
+      "Versioned electricity tariffs",
+      "Daily/monthly consumption tracking",
+      "Meter reading overrides",
+      "Bill projection & history",
+      "High usage & spike alerts",
+      "Rule-based energy-saving recommendations",
+      "Admin analytics dashboard",
+      "Scheduled jobs & domain-driven architecture",
+      "43 Pest tests (unit + feature)",
+    ],
+    role: "Built full-stack solution with domain services (billing, consumption, alerts, recommendations) and React SPA.",
+    githubUrl: "https://github.com/KhalidHasan03/Smart-Energy-intelligence",
+  },
+  {
+    slug: "queuecare-smart-queue",
+    title: "QueueCare — Smart Queue & Serial Management",
+    category: "Healthcare Queue Management",
+    filters: ["All", "Business Systems", "Healthcare", "Full Stack"],
+    stack: ["Laravel 11", "Blade", "Vite", "MySQL", "Bootstrap", "Tailwind CSS"],
+    description:
+      "Digital token system for clinics, hospitals & diagnostic centers — registration, counters, live TV display, and operator workflow.",
+    features: [
+      "Service-based token generation",
+      "Counter assignment & operator workflow",
+      "Daily serials with atomic locking",
+      "Waiting/calling/serving/complete/skip/recall/cancel",
+      "Public live display",
+      "Receptionist, Operator, Display & Admin roles",
+      "RBAC with Super Admin bypass",
+      "Reports & history",
+    ],
+    role: "Designed queue rules, counter state machine, serial numbering, and RBAC.",
+    githubUrl: "https://github.com/KhalidHasan03/Smart-queue-management",
+  },
+  {
+    slug: "training-institute-erp-lms",
+    title: "Training Institute Management System (LMS + ERP)",
+    category: "Education Management",
+    filters: ["All", "Management", "Business Systems", "Full Stack"],
+    stack: ["Laravel 10", "Filament 3", "PHP 8.1+", "MySQL", "Blade", "Livewire"],
+    description:
+      "Unified LMS+ERP for training institutes/coaching centers — courses, batches, students, trainers, attendance, exams, payments, certificates.",
+    features: [
+      "Student & trainer portals",
+      "Filament 3 admin panel",
+      "Course & batch management",
+      "Enrollments",
+      "Class sessions & attendance",
+      "Learning materials & assignments",
+      "Exams, results & grading",
+      "Payments & outstanding tracking",
+      "Certificate generation & verification",
+      "Announcements",
+    ],
+    role: "Implemented full institute workflow with Filament admin and role-based portals.",
+    githubUrl: "https://github.com/KhalidHasan03/training-institute",
+  },
+  {
+    slug: "inventory-pro-pos",
+    title: "Inventory Pro — Inventory & POS System",
+    category: "Retail POS & Inventory",
+    filters: ["All", "Business Systems", "eCommerce", "Full Stack"],
+    stack: [
+      "Laravel 10",
+      "Tailwind CSS",
+      "Alpine.js",
+      "Chart.js",
+      "MySQL",
+      "Laravel Jetstream",
+    ],
+    description:
+      "All-in-one POS + inventory for retail/wholesale — products, sales, expenses, salaries, reports, VAT, low stock alerts.",
+    features: [
+      "AJAX POS cart & product search",
+      "Auto VAT calculation",
+      "Invoices & due payment tracking",
+      "Product/category/supplier management",
+      "Customer & employee management",
+      "Expense & salary tracking",
+      "Sales/profit reports & Excel export",
+      "Low stock alerts",
+      "Global search",
+      "Dashboard analytics",
+    ],
+    role: "Built POS, inventory, payroll & reporting flows.",
+    githubUrl: "https://github.com/KhalidHasan03/inventory_management_system",
+  },
   {
     slug: "diu-hall-2",
     title: "DIU Hall-2 Management Portal",

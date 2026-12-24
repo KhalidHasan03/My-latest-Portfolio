@@ -87,7 +87,7 @@ export default function Hero() {
               <span className="text-accent">$</span> whoami
             </p>
             <p className="display-2 text-balance mt-2 text-4xl text-ink sm:text-[2.75rem]">
-              Khalid Hasan Shafi
+              {profile.name}
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               <Badge tone="accent">{profile.primaryTitle}</Badge>

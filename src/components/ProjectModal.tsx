@@ -1,5 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { X } from "lucide-react";
+import { ExternalLink, X } from "lucide-react";
+import { GithubIcon } from "./icons";
 import { useEffect } from "react";
 import type { Project } from "../data/projects";
 
@@ -77,6 +78,32 @@ export default function ProjectModal({
                     </span>
                   ))}
                 </div>
+                {(project.githubUrl || project.liveUrl) && (
+                  <div className="mt-4 flex flex-wrap items-center gap-2">
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="card-line flex items-center gap-1.5 rounded-full bg-panel/70 px-3 py-1.5 text-xs text-muted transition-colors hover:text-ink"
+                      >
+                        <GithubIcon className="h-4 w-4" />
+                        <span className="font-medium">GitHub</span>
+                      </a>
+                    )}
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="card-line flex items-center gap-1.5 rounded-full bg-panel/70 px-3 py-1.5 text-xs text-muted transition-colors hover:text-ink"
+                      >
+                        <ExternalLink className="h-4 w-4" />
+                        <span className="font-medium">Live Demo</span>
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
               <button
                 type="button"
