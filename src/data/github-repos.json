@@ -98,22 +98,6 @@
       "license": null
     },
     {
-      "name": "Flame-in-Freefall",
-      "slug": "flame-in-freefall",
-      "description": "An interactive AI-powered research platform that organizes NASA microgravity combustion experiments, findings, and spacecraft fire-safety insights in one accessible environment.",
-      "summary": "An interactive AI-powered research platform that organizes NASA microgravity combustion experiments, findings, and spacecraft fire-safety insights in one accessible environment.",
-      "language": "JavaScript",
-      "topics": [],
-      "url": "https://github.com/KhalidHasan03/Flame-in-Freefall",
-      "homepage": null,
-      "status": "Prototype",
-      "stars": 0,
-      "size": 286,
-      "pushedAt": "2026-10-05T11:44:51Z",
-      "createdAt": "2026-10-04T19:28:23Z",
-      "license": null
-    },
-    {
       "name": "Candle_shop",
       "slug": "candle-shop",
       "description": "This is an example candle shop with user friendly features",

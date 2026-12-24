@@ -1,4 +1,5 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
+import { Link, type LinkProps } from "react-router-dom";
 import { cn } from "../../lib/utils";
 
 type Variant = "primary" | "secondary" | "ghost";
@@ -25,6 +26,13 @@ interface Props {
   className?: string;
 }
 
+const base =
+  "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200 active:scale-[0.98]";
+
+function classes(variant: Variant, size: Size, className?: string) {
+  return cn(base, variants[variant], sizes[size], className);
+}
+
 export function Button({
   variant = "primary",
   size = "md",
@@ -33,15 +41,7 @@ export function Button({
   ...rest
 }: Props & ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
-    <button
-      className={cn(
-        "inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200 active:scale-[0.98]",
-        variants[variant],
-        sizes[size],
-        className
-      )}
-      {...rest}
-    >
+    <button className={cn("cursor-pointer", classes(variant, size, className))} {...rest}>
       {children}
     </button>
   );
@@ -55,16 +55,22 @@ export function ButtonLink({
   ...rest
 }: Props & AnchorHTMLAttributes<HTMLAnchorElement>) {
   return (
-    <a
-      className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200 active:scale-[0.98]",
-        variants[variant],
-        sizes[size],
-        className
-      )}
-      {...rest}
-    >
+    <a className={classes(variant, size, className)} {...rest}>
       {children}
     </a>
+  );
+}
+
+export function ButtonRouterLink({
+  variant = "primary",
+  size = "md",
+  children,
+  className,
+  ...rest
+}: Props & LinkProps) {
+  return (
+    <Link className={classes(variant, size, className)} {...rest}>
+      {children}
+    </Link>
   );
 }

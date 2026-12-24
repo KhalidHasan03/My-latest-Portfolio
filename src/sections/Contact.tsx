@@ -11,7 +11,19 @@ export default function Contact() {
 
   const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(profile.email);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(profile.email);
+      } else {
+        const field = document.createElement("textarea");
+        field.value = profile.email;
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        const ok = document.execCommand("copy");
+        field.remove();
+        if (!ok) return;
+      }
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {

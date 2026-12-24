@@ -13,7 +13,6 @@
   "statusOverrides": {
     "agent-millow": "In development",
     "storycraft-ai": "In development",
-    "night-watch-banking-fraud-detection": "Prototype",
-    "Flame-in-Freefall": "Prototype"
+    "night-watch-banking-fraud-detection": "Prototype"
   }
 }

@@ -16,6 +16,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import Container from "../components/Container";
 import Reveal from "../components/Reveal";
+import { ButtonRouterLink } from "../components/ui/Button";
 import SectionHeader from "../components/ui/SectionHeader";
 import {
   faqs,
@@ -97,19 +98,21 @@ function HowIWork() {
       </Reveal>
       <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {howIWork.map((w, i) => (
-          <Reveal key={w.step} delay={Math.min(i * 0.06, 0.2)}>
-            <li className="card-line relative h-full overflow-hidden rounded-xl bg-panel/50 p-6">
-              <span
-                className="pointer-events-none absolute -top-3 right-2 font-mono text-6xl font-extrabold text-white/[0.04] select-none"
-                aria-hidden="true"
-              >
-                {w.step}
-              </span>
-              <p className="font-mono text-xs tracking-[0.2em] text-accent">{w.step}</p>
-              <p className="mt-2 text-lg font-bold tracking-tight">{w.name}</p>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{w.text}</p>
-            </li>
-          </Reveal>
+          <li key={w.step} className="h-full">
+            <Reveal delay={Math.min(i * 0.06, 0.2)} className="h-full">
+              <div className="card-line relative h-full overflow-hidden rounded-xl bg-panel/50 p-6">
+                <span
+                  className="pointer-events-none absolute -top-3 right-2 font-mono text-6xl font-extrabold text-white/[0.04] select-none"
+                  aria-hidden="true"
+                >
+                  {w.step}
+                </span>
+                <p className="font-mono text-xs tracking-[0.2em] text-accent">{w.step}</p>
+                <p className="mt-2 text-lg font-bold tracking-tight">{w.name}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{w.text}</p>
+              </div>
+            </Reveal>
+          </li>
         ))}
       </ol>
     </div>
@@ -199,12 +202,13 @@ export function CtaBanner() {
             let&apos;s scope it together.
           </p>
         </div>
-        <Link
+        <ButtonRouterLink
           to="/contact"
-          className="btn-shine inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-accent px-7 text-[15px] font-semibold text-[#04121a] transition-all hover:bg-cyan-300 hover:shadow-[0_0_36px_rgba(34,211,238,0.45)]"
+          size="lg"
+          className="btn-shine shrink-0 rounded-xl"
         >
           Start a Conversation <ArrowRight className="h-4 w-4" />
-        </Link>
+        </ButtonRouterLink>
       </div>
     </Reveal>
   );
@@ -226,12 +230,9 @@ export default function Services({ preview = false }: { preview?: boolean }) {
 
         {preview ? (
           <Reveal className="mt-8">
-            <Link
-              to="/services"
-              className="inline-flex h-11 items-center gap-2 rounded-lg border border-line bg-panel/60 px-6 text-sm font-semibold text-ink transition-all hover:border-cyan-400/40 hover:text-accent"
-            >
+            <ButtonRouterLink to="/services" variant="secondary">
               View All Services <ArrowRight className="h-4 w-4" />
-            </Link>
+            </ButtonRouterLink>
           </Reveal>
         ) : (
           <>

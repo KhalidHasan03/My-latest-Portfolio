@@ -217,8 +217,7 @@ export default function Stack() {
         <Reveal delay={0.1}>
           <p className="mt-8 flex items-center gap-2 font-mono text-[11px] tracking-wide text-faint uppercase">
             <Globe className="h-3.5 w-3.5 text-accent2" aria-hidden="true" />
-            {skills.length} technologies · {skillCategories.length - 1} categories ·
-            filtered by craft, not hype
+            {skills.length} technologies · {skillCategories.length - 1} categories
           </p>
         </Reveal>
       </Container>

@@ -5,8 +5,10 @@ import {
   Bot,
   Boxes,
   CalendarCheck,
+  Flame,
   GraduationCap,
   HeartPulse,
+  PiggyBank,
   ShieldAlert,
   ShoppingBag,
   Sparkles,
@@ -35,6 +37,8 @@ const CATEGORY_STYLE: Record<string, { icon: LucideIcon; tint: string; bar: stri
   "income-expense-tracker": { icon: Wallet, tint: "text-lime-300", bar: "bg-lime-400/70" },
   restaurent: { icon: UtensilsCrossed, tint: "text-orange-300", bar: "bg-orange-400/70" },
   "multi-vendor-ecommerce": { icon: Store, tint: "text-lime-300", bar: "bg-lime-400/70" },
+  "barakah-budget": { icon: PiggyBank, tint: "text-teal-300", bar: "bg-teal-400/70" },
+  "flame-in-freefall": { icon: Flame, tint: "text-orange-300", bar: "bg-orange-400/70" },
 };
 
 const BARS = [86, 64, 78, 52, 92, 70, 58];
@@ -54,19 +58,19 @@ export default function ProjectPreview({
     bar: "bg-cyan-400/70",
   };
   const Icon = style.icon;
-  const repoPath = project.githubUrl
-    ? new URL(project.githubUrl).pathname.slice(1)
-    : project.slug;
+  const sourceLabel = project.githubUrl
+    ? `github.com/${new URL(project.githubUrl).pathname.slice(1)}`
+    : `portfolio/${project.slug}`;
 
   const statusLabel = project.liveUrl
     ? { text: "● live", tone: "text-teal-300/80" }
-    : project.status === "Featured"
-      ? { text: "featured", tone: "text-cyan-300/80" }
+    : project.status === "Completed"
+      ? { text: "completed", tone: "text-emerald-300/80" }
       : project.status === "In development"
         ? { text: "in dev", tone: "text-amber-300/80" }
         : project.status === "Prototype"
           ? { text: "prototype", tone: "text-purple-300/80" }
-          : { text: "github", tone: "text-cyan-300/70" };
+          : { text: "unverified", tone: "text-faint" };
 
   return (
     <div
@@ -81,7 +85,7 @@ export default function ProjectPreview({
         <span className="h-2 w-2 rounded-full bg-amber-400/50" />
         <span className="h-2 w-2 rounded-full bg-emerald-400/50" />
         <span className="ml-2 truncate font-mono text-[10px] text-faint">
-          github.com/{repoPath}
+          {sourceLabel}
         </span>
       </div>
       <div className={cn("grid gap-3 p-4 sm:p-5", large ? "sm:grid-cols-[1fr_1.2fr]" : "")}>

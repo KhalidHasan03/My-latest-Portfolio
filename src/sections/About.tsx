@@ -1,7 +1,6 @@
 import {
   BrainCircuit,
   Building2,
-  Database,
   FileCheck,
   GraduationCap,
   Server,
@@ -120,7 +119,6 @@ export default function About() {
                   <span className="font-semibold text-ink">{education.degree}</span>{" "}
                   · {education.school} · {education.session}
                 </p>
-                <Database className="ml-auto h-4 w-4 shrink-0 text-faint" aria-hidden="true" />
               </div>
             </Reveal>
           </div>

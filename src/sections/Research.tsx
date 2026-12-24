@@ -15,7 +15,7 @@ export default function Research() {
       <Container>
         <Reveal>
           <SectionHeader
-            eyebrow="Research"
+            eyebrow="Exploration"
             title="Research & Experiments"
             description="Exploring how software, data and intelligent automation can solve problems beyond typical client work."
           />

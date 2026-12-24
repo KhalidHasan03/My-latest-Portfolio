@@ -1,11 +1,11 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
 import { useMemo, useState } from "react";
 import Container from "../components/Container";
 import GithubRepoCard from "../components/GithubRepoCard";
 import { ProjectCard, SpotlightCard } from "../components/ProjectCard";
 import ProjectModal from "../components/ProjectModal";
 import Reveal from "../components/Reveal";
+import { ButtonLink } from "../components/ui/Button";
 import SectionHeader from "../components/ui/SectionHeader";
 import { githubRepos } from "../data/githubRepos";
 import { profile } from "../data/profile";
@@ -32,7 +32,9 @@ export default function Work() {
     [filter]
   );
 
-  const [spotlight, ...rest] = filter === "All" ? visible : [];
+  const featured = visible.filter((p) => p.featured);
+  const secondary = visible.filter((p) => !p.featured);
+  const [spotlight, ...featuredRest] = filter === "All" ? featured : [];
 
   return (
     <section
@@ -42,11 +44,11 @@ export default function Work() {
       <Container>
         <Reveal>
           <SectionHeader
-            eyebrow="Selected Work"
-            title="Selected Work"
+            eyebrow="Portfolio"
+            title="Systems I've designed, built and engineered."
             description={
               view === "case-studies"
-                ? "Systems I've designed, built and engineered."
+                ? "Case studies — completed builds, work in progress and prototypes, grounded in repository docs."
                 : "Automatically synced public repositories from GitHub — see what I'm building in the open."
             }
           />
@@ -72,7 +74,7 @@ export default function Work() {
                 className={cn(
                   "cursor-pointer rounded-lg px-4 py-2 font-mono text-xs tracking-wide transition-all duration-200",
                   view === item.id
-                    ? "bg-cyan-400/15 text-accent"
+                    ? "bg-cyan-400/10 text-accent"
                     : "text-muted hover:text-ink"
                 )}
               >
@@ -123,18 +125,56 @@ export default function Work() {
               </div>
             </Reveal>
 
-            <div className="mt-8">
-              {spotlight ? (
-                <SpotlightCard project={spotlight} onOpen={setSelected} />
-              ) : null}
-              <motion.div layout className="mt-6 grid gap-5 md:grid-cols-2">
+            {filter === "All" ? (
+              <>
+                {spotlight ? (
+                  <SpotlightCard project={spotlight} onOpen={setSelected} />
+                ) : null}
+                {featuredRest.length > 0 ? (
+                  <motion.div layout className="mt-6 grid gap-5 md:grid-cols-2">
+                    <AnimatePresence mode="popLayout">
+                      {featuredRest.map((p) => (
+                        <ProjectCard key={p.slug} project={p} onOpen={setSelected} />
+                      ))}
+                    </AnimatePresence>
+                  </motion.div>
+                ) : null}
+                <div className="mt-14 border-t border-line/60 pt-10">
+                  <div className="flex flex-wrap items-end justify-between gap-3">
+                    <div>
+                      <p className="font-mono text-[11px] tracking-[0.22em] text-accent uppercase">
+                        Additional Projects
+                      </p>
+                      <h3 className="mt-2 text-xl font-bold tracking-tight sm:text-2xl">
+                        More systems, tools and experiments.
+                      </h3>
+                      <p className="mt-1 text-sm text-muted">
+                        Supporting builds, prototypes and earlier work — open any entry for
+                        source-backed details and status notes.
+                      </p>
+                    </div>
+                    <span className="font-mono text-[11px] text-faint">
+                      {secondary.length} projects
+                    </span>
+                  </div>
+                  <motion.div layout className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <AnimatePresence mode="popLayout">
+                      {secondary.map((p) => (
+                        <ProjectCard key={p.slug} project={p} onOpen={setSelected} />
+                      ))}
+                    </AnimatePresence>
+                  </motion.div>
+                </div>
+              </>
+            ) : (
+              <motion.div layout className="grid gap-5 md:grid-cols-2">
                 <AnimatePresence mode="popLayout">
-                  {(spotlight ? rest : visible).map((p) => (
+                  {visible.map((p) => (
                     <ProjectCard key={p.slug} project={p} onOpen={setSelected} />
                   ))}
                 </AnimatePresence>
               </motion.div>
-            </div>
+            )}
           </>
         ) : (
           <>
@@ -144,14 +184,14 @@ export default function Work() {
               ))}
             </div>
             <Reveal className="mt-8 text-center">
-              <a
+              <ButtonLink
                 href={profile.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center gap-2 rounded-lg border border-line bg-panel/60 px-6 text-sm font-semibold text-ink transition-all hover:border-cyan-400/40 hover:text-accent"
+                variant="secondary"
               >
-                View all on GitHub <ArrowUpRight className="h-4 w-4" />
-              </a>
+                View all on GitHub
+              </ButtonLink>
             </Reveal>
           </>
         )}

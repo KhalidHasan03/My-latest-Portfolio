@@ -1,22 +1,23 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
-import { Link } from "react-router-dom";
 import ArchitectureDiagram, {
   ArchitectureBackdrop,
 } from "../components/ArchitectureDiagram";
 import Container from "../components/Container";
 import { FacebookIcon, GithubIcon, LinkedinIcon } from "../components/icons";
 import Badge from "../components/ui/Badge";
+import { ButtonRouterLink } from "../components/ui/Button";
+import { githubRepos } from "../data/githubRepos";
 import { profile } from "../data/profile";
 import { projects } from "../data/projects";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const STATS = [
-  { value: String(projects.length), label: "Curated case studies" },
+  { value: String(projects.length), label: "Case studies" },
   {
-    value: String(projects.filter((p) => p.githubUrl).length),
-    label: "GitHub-linked projects",
+    value: String(projects.length + githubRepos.length),
+    label: "Repos showcased",
   },
   { value: "35", label: "Public GitHub repos" },
 ] as const;
@@ -59,7 +60,7 @@ export default function Hero() {
             initial={reduce ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.4, delay: 0.1 }}
-            className="display-1 text-balance mt-8 text-[3.4rem] leading-[0.98] sm:text-7xl lg:text-[5.2rem]"
+            className="display-1 text-balance mt-8 text-[2.75rem] leading-[1.02] sm:text-6xl lg:text-[4.25rem] xl:text-[4.75rem]"
           >
             <span className="mask-line" aria-hidden={false}>
               <motion.span
@@ -68,8 +69,8 @@ export default function Hero() {
                 animate={{ y: "0%" }}
                 transition={{ delay: 0.12, duration: 0.85, ease: EASE }}
               >
-                Laravel{" "}
-                <span className="text-outline">Full-Stack.</span>
+                Building{" "}
+                <span className="text-outline">Business Software.</span>
               </motion.span>
             </span>
             <span className="mask-line">
@@ -79,9 +80,9 @@ export default function Hero() {
                 animate={{ y: "0%" }}
                 transition={{ delay: 0.24, duration: 0.85, ease: EASE }}
               >
-                Built for{" "}
+                From{" "}
                 <span className="gradient-text animate-gradient font-serif font-normal italic tracking-normal">
-                  Business Systems.
+                  Backend to Product.
                 </span>
               </motion.span>
             </span>
@@ -91,38 +92,32 @@ export default function Hero() {
             <p className="font-mono text-sm text-faint">
               <span className="text-accent">$</span> whoami
             </p>
-            <p className="display-2 text-balance mt-2 text-4xl text-ink sm:text-[2.75rem]">
+            <p className="display-2 text-balance mt-2 text-3xl text-ink sm:text-4xl">
               {profile.name}
             </p>
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-4">
               <Badge tone="accent">{profile.primaryTitle}</Badge>
-              <Badge>{profile.tertiaryTitle}</Badge>
             </div>
             <p className="mt-6 max-w-xl leading-relaxed text-muted">
-              I&apos;m a Laravel Full-Stack Developer focused on building scalable
-              web applications, REST APIs and business management systems with{" "}
-              <Tech>Laravel</Tech> <Tech>PHP</Tech> <Tech>MySQL</Tech> and{" "}
-              <Tech>React</Tech>.
-            </p>
-            <p className="mt-4 max-w-xl border-l-2 border-accent/60 pl-4 text-[17px] leading-relaxed text-ink">
-              I turn complex business requirements into practical, reliable and
-              maintainable software.
+              Building business systems, SaaS platforms and REST APIs with{" "}
+              <Tech>Laravel</Tech> <Tech>PHP</Tech> <Tech>MySQL</Tech>{" "}
+              <Tech>React</Tech> and <Tech>TypeScript</Tech> — from backend
+              architecture to product delivery.
             </p>
           </motion.div>
 
           <motion.div {...rise(0.28)} className="mt-8 flex flex-wrap gap-3">
-            <Link
-              to="/work"
-              className="btn-shine inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-accent px-7 text-[15px] font-semibold text-[#04121a] transition-all duration-200 hover:bg-cyan-300 hover:shadow-[0_0_36px_rgba(34,211,238,0.45)] active:scale-[0.98]"
-            >
+            <ButtonRouterLink to="/work" size="lg" className="btn-shine rounded-xl">
               View My Work <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
+            </ButtonRouterLink>
+            <ButtonRouterLink
               to="/contact"
-              className="card-line inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-panel/60 px-7 text-[15px] font-medium text-ink transition-all duration-200 hover:border-cyan-400/40 hover:text-white active:scale-[0.98]"
+              variant="secondary"
+              size="lg"
+              className="rounded-xl"
             >
               Let&apos;s Work Together <ArrowUpRight className="h-4 w-4" />
-            </Link>
+            </ButtonRouterLink>
           </motion.div>
 
           <motion.p

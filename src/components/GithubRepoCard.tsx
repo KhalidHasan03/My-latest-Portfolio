@@ -1,6 +1,7 @@
 import { ArrowUpRight, Star } from "lucide-react";
 import type { GithubRepo } from "../data/githubRepos";
 import { GithubIcon } from "./icons";
+import StatusPill from "./ui/StatusPill";
 
 const LANGUAGE_COLORS: Record<string, string> = {
   PHP: "text-violet-300",
@@ -36,11 +37,7 @@ export default function GithubRepoCard({ repo }: { repo: GithubRepo }) {
             {repo.language}
           </span>
         ) : null}
-        {repo.status ? (
-          <span className="rounded-full border border-cyan-400/30 bg-cyan-400/[0.07] px-2.5 py-0.5 font-mono text-[10px] text-accent2">
-            {repo.status}
-          </span>
-        ) : null}
+        {repo.status ? <StatusPill>{repo.status}</StatusPill> : null}
         {repo.stars > 0 ? (
           <span className="inline-flex items-center gap-1 font-mono text-[11px] text-faint">
             <Star className="h-3 w-3" /> {repo.stars}

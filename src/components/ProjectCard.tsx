@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Project } from "../data/projects";
 import { GithubIcon } from "./icons";
-import Badge from "./ui/Badge";
+import StatusPill from "./ui/StatusPill";
 import ProjectPreview from "./ProjectPreview";
 
 export function SpotlightCard({
@@ -28,7 +28,7 @@ export function SpotlightCard({
       <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-2 lg:gap-10">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <Badge tone="accent">{project.status ?? "Featured"}</Badge>
+            {project.status ? <StatusPill>{project.status}</StatusPill> : null}
             <span className="font-mono text-[11px] tracking-[0.18em] text-faint uppercase">
               {project.category}
             </span>
@@ -126,11 +126,7 @@ export function ProjectCard({
           <p className="font-mono text-[11px] tracking-[0.18em] text-accent uppercase">
             {project.category}
           </p>
-          {project.status ? (
-            <span className="rounded-full border border-cyan-400/30 bg-cyan-400/[0.07] px-2 py-0.5 font-mono text-[10px] text-accent2">
-              {project.status}
-            </span>
-          ) : null}
+          {project.status ? <StatusPill>{project.status}</StatusPill> : null}
         </div>
         <h3 className="mt-2 text-lg font-bold tracking-tight">{project.title}</h3>
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">
@@ -155,18 +151,19 @@ export function ProjectCard({
           <p className="mt-3 font-mono text-[11px] text-accent2">
             {project.stats.map((s) => `${s.value} ${s.label}`).join(" · ")}
           </p>
-        ) : (
+        ) : project.features.length > 0 ? (
           <p className="mt-3 font-mono text-[11px] text-faint">
             {project.features.length} modules engineered
           </p>
-        )}
+        ) : null}
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4">
           <button
             type="button"
             onClick={() => onOpen(project)}
             className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-accent"
           >
-            View case study <ArrowUpRight className="h-4 w-4" />
+            {project.featured ? "View case study" : "View details"}{" "}
+            <ArrowUpRight className="h-4 w-4" />
           </button>
           {project.githubUrl ? (
             <a

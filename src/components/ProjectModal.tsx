@@ -3,6 +3,7 @@ import { ExternalLink, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import type { Project } from "../data/projects";
 import { GithubIcon } from "./icons";
+import StatusPill from "./ui/StatusPill";
 
 function Block({ title, text }: { title: string; text: string }) {
   return (
@@ -99,11 +100,7 @@ export default function ProjectModal({
                   <p className="font-mono text-[11px] tracking-[0.22em] text-accent uppercase">
                     {project.category}
                   </p>
-                  {project.status ? (
-                    <span className="rounded-full border border-cyan-400/30 bg-cyan-400/[0.07] px-2.5 py-0.5 font-mono text-[10px] text-accent2">
-                      {project.status}
-                    </span>
-                  ) : null}
+                  {project.status ? <StatusPill>{project.status}</StatusPill> : null}
                 </div>
                 <h3
                   id="project-modal-title"
@@ -122,29 +119,34 @@ export default function ProjectModal({
                   ))}
                 </div>
                 {(project.githubUrl || project.liveUrl) && (
-                  <div className="mt-4 flex flex-wrap items-center gap-2">
-                    {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="card-line flex items-center gap-1.5 rounded-full bg-panel/70 px-3 py-1.5 text-xs text-muted transition-colors hover:text-ink"
-                      >
-                        <GithubIcon className="h-4 w-4" />
-                        <span className="font-medium">GitHub</span>
-                      </a>
-                    )}
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="card-line flex items-center gap-1.5 rounded-full bg-panel/70 px-3 py-1.5 text-xs text-muted transition-colors hover:text-ink"
-                      >
-                        <ExternalLink className="h-4 w-4" />
-                        <span className="font-medium">Live Demo</span>
-                      </a>
-                    )}
+                  <div className="mt-4">
+                    <p className="font-mono text-[10px] tracking-[0.22em] text-faint uppercase">
+                      Project Links
+                    </p>
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="card-line flex items-center gap-1.5 rounded-full bg-panel/70 px-3 py-1.5 text-xs text-muted transition-colors hover:text-ink"
+                        >
+                          <GithubIcon className="h-4 w-4" />
+                          <span className="font-medium">GitHub</span>
+                        </a>
+                      )}
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="card-line flex items-center gap-1.5 rounded-full bg-panel/70 px-3 py-1.5 text-xs text-muted transition-colors hover:text-ink"
+                        >
+                          <ExternalLink className="h-4 w-4" />
+                          <span className="font-medium">Live Demo</span>
+                        </a>
+                      )}
+                    </div>
                   </div>
                 )}
               </div>
@@ -168,24 +170,48 @@ export default function ProjectModal({
               {project.architecture ? (
                 <Block title="Architecture" text={project.architecture} />
               ) : null}
-              <div>
-                <h4 className="font-mono text-[11px] tracking-[0.22em] text-accent uppercase">
-                  Features
-                </h4>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {project.features.map((f) => (
-                    <li
-                      key={f}
-                      className="card-line rounded-full bg-panel/60 px-3.5 py-1.5 text-[13px] text-muted"
-                    >
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              {project.role ? <Block title="My Role" text={project.role} /> : null}
+              {project.features.length > 0 ? (
+                <div>
+                  <h4 className="font-mono text-[11px] tracking-[0.22em] text-accent uppercase">
+                    Features
+                  </h4>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {project.features.map((f) => (
+                      <li
+                        key={f}
+                        className="card-line rounded-full bg-panel/60 px-3.5 py-1.5 text-[13px] text-muted"
+                      >
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              {project.highlight && project.highlight.length > 0 ? (
+                <div>
+                  <h4 className="font-mono text-[11px] tracking-[0.22em] text-accent uppercase">
+                    Technical Highlights
+                  </h4>
+                  <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                    {project.highlight.map((h) => (
+                      <li
+                        key={h}
+                        className="card-line rounded-lg bg-panel/60 px-3.5 py-2 font-mono text-[12px] text-accent2"
+                      >
+                        {h}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              {project.role ? <Block title="My Contribution" text={project.role} /> : null}
               {project.challenges ? (
                 <Block title="Challenges" text={project.challenges} />
+              ) : null}
+              {project.note ? (
+                <p className="rounded-lg border border-amber-400/25 bg-amber-400/[0.06] px-4 py-3 text-sm leading-relaxed text-amber-200/90">
+                  {project.note}
+                </p>
               ) : null}
               {project.stats ? (
                 <div className="flex flex-wrap gap-3">
